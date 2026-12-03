@@ -638,7 +638,6 @@
     gap: 1.5rem;
   }
 }
-/* Home page: 4 property cards per row on desktop */
 @media (min-width: 1024px) {
   .card-grid.card-grid-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -875,7 +874,6 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* Dark shade over the photo so the white text stays readable */
   background:
     linear-gradient(
       to top,
@@ -950,7 +948,6 @@ textarea:focus-visible {
   }
 }
 
-/* ---- Bookings / visits / messages (shared with the mobile app) ---- */
 .pill-upcoming,
 .pill-confirmed {
   background: #eff4ff;
@@ -1143,9 +1140,6 @@ textarea:focus-visible {
   }
 }
 
-/* =====================================================================
-   Dashboard UI: KPI cards, charts, empty states, skeletons, nav menu
-   ===================================================================== */
 .kpi-grid {
   display: grid;
   gap: 1rem;
@@ -1220,7 +1214,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .mini-stat b { color: #1a1a1a; }
 .mini-stat.warn .mi { background: #fdecec; color: #c53030; }
 
-/* Welcome banner */
 .welcome {
   position: relative;
   overflow: hidden;
@@ -1258,7 +1251,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .welcome-actions a:hover, .welcome-actions button:hover { background: rgba(255, 255, 255, 0.18); }
 .welcome-actions .primary { background: #b7791f; border-color: #b7791f; }
 
-/* Quick action tiles */
 .qa-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .qa {
   display: flex; align-items: center; gap: 0.75rem; text-align: left; width: 100%;
@@ -1277,7 +1269,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .qa .go { margin-left: auto; color: #b7791f; }
 .all-clear { display: flex; align-items: center; gap: 0.6rem; color: #2f855a; font-weight: 700; font-size: 0.88rem; }
 
-/* Card header with legend/subtitle */
 .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
 .card-head h2 { margin: 0 !important; }
 .card-head small { color: #6b7280; font-size: 0.75rem; font-weight: 600; }
@@ -1289,7 +1280,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
   .dash-grid.g-11 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Area chart */
 .chart-wrap { width: 100%; }
 .area-chart { width: 100%; height: 230px; display: block; overflow: visible; }
 .area-chart .grid { stroke: #efece6; stroke-dasharray: 3 4; }
@@ -1303,7 +1293,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
   padding: 0.35rem 0.6rem; border-radius: 6px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); white-space: nowrap;
 }
 
-/* Donut */
 .donut { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
 .donut-svg { width: 150px; height: 150px; flex-shrink: 0; }
 .donut-seg { transition: stroke-width 0.15s; cursor: default; }
@@ -1316,7 +1305,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .donut-legend .lbl { color: #4a5568; font-weight: 600; flex: 1; }
 .donut-legend .pct { color: #9a968e; font-size: 0.72rem; width: 34px; text-align: right; }
 
-/* Horizontal bars */
 .hbars { display: grid; gap: 0.7rem; }
 .hbar-row { display: grid; grid-template-columns: 90px 1fr 34px; align-items: center; gap: 0.6rem; font-size: 0.82rem; }
 .hbar-name { font-weight: 700; color: #4a5568; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1324,7 +1312,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .hbar-fill { display: block; height: 100%; border-radius: 999px; }
 .hbar-num { text-align: right; }
 
-/* Meter */
 .meter { margin-bottom: 0.85rem; }
 .meter-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #4a5568; font-weight: 600; margin-bottom: 0.35rem; }
 .meter-head b { color: #1a1a1a; }
@@ -1333,7 +1320,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .meter.high .meter-track span { background: linear-gradient(90deg, #f6ad55, #dd6b20); }
 .meter.full .meter-track span { background: linear-gradient(90deg, #fc8181, #c53030); }
 
-/* Top agents & activity */
 .rank-list, .feed { list-style: none; margin: 0; padding: 0; }
 .rank-list li { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0; border-bottom: 1px solid #f1eee8; }
 .rank-list li:last-child, .feed li:last-child { border-bottom: 0; }
@@ -1353,19 +1339,16 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .feed-text b { color: #1a1a1a; }
 .feed-time { display: block; font-size: 0.7rem; color: #9a968e; margin-top: 2px; }
 
-/* Listing rows with thumbnail */
 .thumb-row { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
 .thumb-row img { width: 54px; height: 42px; border-radius: 7px; object-fit: cover; flex-shrink: 0; background: #f3f2ee; }
 .thumb-row .t { font-weight: 700; font-size: 0.83rem; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 320px; }
 .thumb-row small { color: #6b7280; font-size: 0.72rem; }
 
-/* Empty state */
 .empty-state { text-align: center; padding: 1.8rem 1rem; color: #6b7280; }
 .empty-state .empty-icon { width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #fbf3e6; color: #b7791f; margin-bottom: 0.6rem; }
 .empty-state strong { display: block; color: #1a1a1a; font-size: 0.95rem; }
 .empty-state p { margin: 0.25rem auto 0.8rem; font-size: 0.82rem; max-width: 320px; }
 
-/* Skeleton loading */
 .skel { background: linear-gradient(90deg, #f0ede7 25%, #f8f6f2 37%, #f0ede7 63%); background-size: 400% 100%; animation: skel 1.3s ease infinite; border-radius: 12px; }
 @keyframes skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 .skel-wrap { display: grid; gap: 1rem; }
@@ -1379,7 +1362,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .skel-row { height: 52px; border-radius: 8px; }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
 
-/* ---------- Navbar: notification bell + avatar dropdown ---------- */
 .nav-bell {
   position: relative; width: 36px; height: 36px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center; color: #c4c0b8;
@@ -1429,13 +1411,11 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .mobile-user { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0 0.6rem; color: #e8e4dc; font-weight: 700; font-size: 0.85rem; }
 .mobile-user small { display: block; color: #9a968e; font-weight: 600; font-size: 0.7rem; }
 
-/* Boosted (featured) listings stand out in every grid */
 .property-card.is-featured {
   border-color: #d9a54a !important;
   box-shadow: 0 0 0 1px #d9a54a, 0 10px 24px -16px rgba(183, 121, 31, 0.7);
 }
 
-/* FAQ accordion (Contact page) */
 .faq-list { max-width: 860px; margin: 0 auto; display: grid; gap: 0.7rem; }
 .faq-item { background: #fff; border: 1px solid #e8e5df; border-radius: 12px; padding: 0 1.2rem; transition: box-shadow 0.15s, border-color 0.15s; }
 .faq-item[open] { border-color: #e0c48f; box-shadow: 0 10px 24px -18px rgba(183, 121, 31, 0.7); }
@@ -1445,7 +1425,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .faq-item[open] summary::after { content: '−'; }
 .faq-item p { color: #4a5568; font-size: 0.86rem; line-height: 1.7; padding-bottom: 1rem; margin: 0; }
 
-/* About: how it works + CTA */
 .how-steps { display: grid; gap: 1.1rem; grid-template-columns: 1fr; counter-reset: s; }
 @media (min-width: 900px) { .how-steps { grid-template-columns: repeat(3, 1fr); } }
 .how-step { position: relative; background: #fff; border: 1px solid #e8e5df; border-radius: 14px; padding: 1.5rem; transition: transform 0.18s, box-shadow 0.18s; }
@@ -1462,7 +1441,6 @@ button.kpi { cursor: pointer; font: inherit; color: inherit; }
 .about-cta-outline { border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; background: transparent; }
 .about-cta-outline:hover { background: rgba(255, 255, 255, 0.1); }
 
-/* Agents directory tiles */
 .agents-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .agents-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .agents-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

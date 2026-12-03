@@ -1,4 +1,3 @@
-// Forgot password: step 1 sends a 6-digit code by email, step 2 sets a new password.
 (function () {
   'use strict';
 
@@ -17,7 +16,6 @@
     let email = '';
     let timer = null;
 
-    // Pre-fill from ?email=... (e.g. coming from the login page)
     const fromUrl = new URLSearchParams(location.search).get('email');
     if (fromUrl) emailInput.value = fromUrl;
 

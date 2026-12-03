@@ -1,8 +1,6 @@
 const mysql = require('mysql2/promise');
 require('dotenv').config();
 
-// Connection settings come from either one URL (DATABASE_URL / MYSQL_URL, as
-// Railway and most cloud MySQL hosts give you) or the separate DB_* values.
 function connectionConfig() {
   const url = process.env.DATABASE_URL || process.env.MYSQL_URL;
   let cfg;
@@ -24,7 +22,6 @@ function connectionConfig() {
       password: process.env.DB_PASSWORD || process.env.MYSQLPASSWORD,
     };
   }
-  // Cloud MySQL services such as TiDB Cloud and Aiven require an encrypted connection.
   if (String(process.env.DB_SSL).toLowerCase() === 'true') {
     cfg.ssl = { minVersion: 'TLSv1.2', rejectUnauthorized: true };
   }
@@ -39,8 +36,6 @@ const pool = mysql.createPool({
   dateStrings: true,
 });
 
-// Cloud databases usually run on UTC. DB_TIME_ZONE (e.g. +05:00 for Pakistan)
-// makes NOW() and stored dates match local time.
 if (process.env.DB_TIME_ZONE) {
   pool.pool.on('connection', (conn) => {
     conn.query('SET time_zone = ?', [process.env.DB_TIME_ZONE]);

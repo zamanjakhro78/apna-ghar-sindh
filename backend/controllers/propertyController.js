@@ -5,9 +5,6 @@ const plans = require('../utils/plans');
 const fs = require('fs');
 const path = require('path');
 
-// Mobile app: photos are uploaded first via /api/uploads/property-image and the
-// returned paths are sent as `image_urls`. Only files that really exist in our
-// own uploads/properties folder are accepted.
 const OWN_PROPERTY_IMAGE = /^\/uploads\/properties\/property-[\w-]+\.(jpe?g|png|webp)$/i;
 function parseImageUrls(raw) {
   if (raw === undefined || raw === null || raw === '') return null;
@@ -24,7 +21,7 @@ function parseImageUrls(raw) {
   for (const item of list) {
     let u = String(item || '').trim();
     const i = u.indexOf('/uploads/properties/');
-    if (i > 0) u = u.slice(i); // accept absolute URLs pointing at our own uploads
+    if (i > 0) u = u.slice(i);
     if (!OWN_PROPERTY_IMAGE.test(u)) continue;
     if (!fs.existsSync(path.join(__dirname, '..', u))) continue;
     if (!clean.includes(u)) clean.push(u);
@@ -110,7 +107,6 @@ async function getProperties(req, res, next) {
 
     const whereClause = where.length ? `WHERE ${where.join(' AND ')}` : '';
 
-    // Default order: live featured (boosted) listings first, then newest.
     let orderBy =
       '(p.is_featured = TRUE AND (p.featured_until IS NULL OR p.featured_until > NOW())) DESC, p.created_at DESC';
     if (sort === 'oldest') orderBy = 'p.created_at ASC';
@@ -252,7 +248,6 @@ async function createProperty(req, res, next) {
     }
 
     if (req.user.role === 'agent') {
-      // Uses the plan the agent really has now (an expired paid plan counts as Free).
       const effective = await plans.getEffectivePlan(req.user.id);
       if (effective && effective.listing_limit !== null && effective.listing_limit !== undefined) {
         const { listing_limit } = effective;
@@ -405,7 +400,6 @@ async function updateProperty(req, res, next) {
 
     await db.query(`UPDATE properties SET ${updates.join(', ')} WHERE id = ?`, params);
 
-    // Mobile app sends the full, ordered photo list: sync property_images to it.
     if (newImages && newImages.length) {
       const current = await db.query(
         'SELECT id, image_url FROM property_images WHERE property_id = ?',
@@ -619,7 +613,6 @@ async function featureProperty(req, res, next) {
       });
     }
 
-    // Agents spend one featured boost from their plan; admins feature for free.
     let boostsLeft = null;
     if (!isAdmin && agentRow.rows.length > 0) {
       const plan = await plans.getEffectivePlan(req.user.id);

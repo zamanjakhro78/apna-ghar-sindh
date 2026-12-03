@@ -71,7 +71,7 @@
       const p = res.data;
 
       $('formHeading').textContent = 'Edit Property';
-      document.title = 'Edit Property — APNA GHAR';
+      document.title = 'Edit Property | APNA GHAR';
       $('propertySubmit').textContent = 'Save Changes';
 
       $('title').value = p.title || '';
@@ -208,7 +208,7 @@
       wrap.innerHTML =
         '<div style="max-width:460px;margin:14vh auto;padding:2rem;text-align:center;font-family:Manrope,sans-serif;">' +
         '<h1 style="font-size:1.3rem;font-weight:800;margin-bottom:.6rem;">Only owners and agents can add properties</h1>' +
-        '<p style="color:#6B7280;font-size:.9rem;line-height:1.7;margin-bottom:1.25rem;">Your account is a buyer account — you can browse listings, save favourites and send inquiries. To list a property, create a Property Owner or Agent account.</p>' +
+        '<p style="color:#6B7280;font-size:.9rem;line-height:1.7;margin-bottom:1.25rem;">Your account is a buyer account. You can browse listings, save favourites and send inquiries. To list a property, create a Property Owner or Agent account.</p>' +
         '<a href="properties.html" style="background:#B7791F;color:#fff;padding:.65rem 1.4rem;border-radius:5px;font-weight:700;display:inline-block;">Browse Properties</a></div>';
       return;
     }

@@ -3,8 +3,6 @@
   const TOKEN = typeof TOKEN_KEY !== 'undefined' ? TOKEN_KEY : 'ags_token';
   const BOT_ICON = 'assets/images/brand/apna-ai-bot.png';
 
-  // Old shared key (before chats were saved per account) — removed so one
-  // person's chat never shows up for the next person on the same browser.
   try {
     sessionStorage.removeItem('apna_ai_history');
   } catch (e) {}
@@ -42,17 +40,10 @@
   const signedIn = !!(user && user.id);
   const firstName = signedIn ? String(user.full_name || '').trim().split(/\s+/)[0] : '';
 
-  // Guests keep the chat for this tab only; signed-in users' chats live on the server.
   const GUEST_KEY = 'apna_ai_history_guest';
   const CONV_KEY = signedIn ? `apna_ai_conv_${user.id}` : null;
 
-  // -------------------------------------------------------------------------
-  // Languages (all free, browser-native): Urdu, English, Sindhi.
-  // -------------------------------------------------------------------------
   const LANGS = {
-    // Browsers support different locale codes for the same language (Edge
-    // recognises Urdu only as ur-IN, Chrome as ur-PK), so each language lists
-    // the codes to try in order; the one that works is remembered.
     auto: { label: 'Auto', stt: ['ur-PK', 'ur-IN'], dir: 'ltr' },
     ur: { label: 'اردو', stt: ['ur-PK', 'ur-IN'], dir: 'rtl' },
     en: { label: 'English', stt: ['en-US', 'en-GB', 'en-IN'], dir: 'ltr' },
@@ -79,7 +70,7 @@
       denied: 'Microphone access was blocked. Allow the microphone in your browser settings (the lock icon next to the address), then try again.',
       noSpeech: "I didn't hear anything. Tap the microphone and speak again.",
       audioCapture: 'No microphone was found on this device.',
-      network: 'Voice recognition could not reach its online service. Please use Google Chrome or Microsoft Edge (Brave, Opera and in-app browsers do not support it), turn off any VPN, check your internet — or type your question.',
+      network: 'Voice recognition could not reach its online service. Please use Google Chrome or Microsoft Edge (Brave, Opera and in-app browsers do not support it), turn off any VPN, check your internet, or type your question.',
       sdNoStt: 'Sindhi voice input is not available in this browser. You can type in Sindhi, or switch the language to Urdu and speak.',
       sdViaUrdu: 'Browsers cannot recognise Sindhi speech yet, so your voice is recognised with the Urdu engine (some Sindhi words may be misheard). Apna AI understands Sindhi and replies in Urdu.',
       micHint: 'Speaking:',
@@ -111,7 +102,7 @@
       denied: 'مائیکروفون کی اجازت نہیں ملی۔ براؤزر کی سیٹنگ (ایڈریس کے ساتھ تالے کا نشان) میں مائیکروفون کی اجازت دیں، پھر دوبارہ کوشش کریں۔',
       noSpeech: 'کوئی آواز سنائی نہیں دی۔ مائیک دبا کر دوبارہ بولیں۔',
       audioCapture: 'اس ڈیوائس پر کوئی مائیکروفون نہیں ملا۔',
-      network: 'آواز پہچاننے والی سروس تک رسائی نہیں ہو سکی۔ براہ کرم Google Chrome یا Microsoft Edge استعمال کریں (Brave، Opera اور ایپ کے اندر والے براؤزر یہ سہولت نہیں دیتے)، VPN بند کریں، انٹرنیٹ چیک کریں — یا سوال لکھ دیں۔',
+      network: 'آواز پہچاننے والی سروس تک رسائی نہیں ہو سکی۔ براہ کرم Google Chrome یا Microsoft Edge استعمال کریں (Brave، Opera اور ایپ کے اندر والے براؤزر یہ سہولت نہیں دیتے)، VPN بند کریں، انٹرنیٹ چیک کریں، یا سوال لکھ دیں۔',
       sdNoStt: 'اس براؤزر میں سندھی آواز کی پہچان دستیاب نہیں۔ آپ سندھی میں لکھ سکتے ہیں، یا زبان اردو کر کے بول سکتے ہیں۔',
       sdViaUrdu: 'براؤزر ابھی سندھی آواز نہیں پہچانتے، اس لیے آپ کی آواز اردو انجن سے پہچانی جا رہی ہے (کچھ سندھی الفاظ غلط سنے جا سکتے ہیں)۔ اپنا اے آئی سندھی سمجھتا ہے اور جواب اردو میں دیتا ہے۔',
       micHint: 'آپ کون سی زبان بول رہے ہیں:',
@@ -143,7 +134,7 @@
       denied: 'مائيڪروفون جي اجازت نه ملي. برائوزر جي سيٽنگ ۾ مائيڪروفون جي اجازت ڏيو، پوءِ ٻيهر ڪوشش ڪريو.',
       noSpeech: 'ڪا آواز نه ٻڌي. مائيڪ دٻائي ٻيهر ڳالهايو.',
       audioCapture: 'هن ڊوائيس تي ڪو مائيڪروفون نه مليو.',
-      network: 'آواز سڃاڻڻ واري سروس تائين رسائي نه ٿي سگهي. مهرباني ڪري Google Chrome يا Microsoft Edge استعمال ڪريو، VPN بند ڪريو، انٽرنيٽ چيڪ ڪريو — يا سوال لکو.',
+      network: 'آواز سڃاڻڻ واري سروس تائين رسائي نه ٿي سگهي. مهرباني ڪري Google Chrome يا Microsoft Edge استعمال ڪريو، VPN بند ڪريو، انٽرنيٽ چيڪ ڪريو، يا سوال لکو.',
       sdNoStt: 'هن برائوزر ۾ سنڌي آواز جي سڃاڻپ موجود ناهي. توهان سنڌي ۾ لکي سگهو ٿا، يا ٻولي اردو ڪري ڳالهائي سگهو ٿا.',
       sdViaUrdu: 'برائوزر اڃا سنڌي آواز نٿا سڃاڻن، تنهن ڪري توهان جي آواز اردو انجڻ سان سڃاتي پئي وڃي (ڪجهه سنڌي لفظ غلط ٻڌا وڃي سگهن ٿا). اپنا اي آءِ سنڌي سمجهي ٿو ۽ جواب اردو ۾ ڏئي ٿو.',
       micHint: 'توهان ڪهڙي ٻولي ڳالهايو ٿا:',
@@ -176,7 +167,7 @@
     }
     return signedIn
       ? `Assalam o Alaikum ${firstName}! 👋 Main *Apna AI* hoon, Apna Ghar ka property advisor. Bataiye, aap kharidna chahte hain ya kiraye par lena? Budget aur area bata dein (masalan “Makli mein 50 lakh tak ghar”), main abhi asli listings check karta hoon. Type karein ya 🎤 mic daba kar bolein. Aap ki saari baat-cheet aap ke account mein save rehti hai.`
-      : "Hi! 👋 I'm *Apna AI*, the Apna Ghar Sindh property advisor. Tell me what you're looking for — buy or rent, budget and area (for example “house under 50 lakh in Thatta”) — and I'll check our real listings. Type, or tap 🎤 and speak. English, اردو، Roman Urdu or سنڌي — all welcome 😊";
+      : "Hi! 👋 I'm *Apna AI*, the Apna Ghar Sindh property advisor. Tell me what you're looking for (buy or rent, budget and area, for example “house under 50 lakh in Thatta”) and I'll check our real listings. Type, or tap 🎤 and speak. English, اردو، Roman Urdu or سنڌي are all welcome.";
   }
 
   let history = [];
@@ -412,14 +403,10 @@
     return d.toLocaleDateString([], opts);
   }
 
-  // -------------------------------------------------------------------------
-  // Text-to-speech (browser SpeechSynthesis — free, no API key).
-  // -------------------------------------------------------------------------
   const SINDHI_LETTERS = /[ڄڃڇڌڏڊڍڙٺٽٿڀڻڦڪڳڱ۾ڦ]/;
   const ROMAN_URDU =
     /\b(hai|hain|mein|main|aap|ap|ka|ki|ke|ko|kya|kia|nahi|nahin|chahiye|ghar|kiraya|kiraye|lakh|lac|crore|bataein|batayein|yeh|woh|aur|bhi|hum|hamare|apke|aapke|liye|wala|wali|zaroor|shukriya|theek)\b/gi;
 
-  /** Which language a piece of text is written in: 'sd' | 'ur' | 'roman' | 'en'. */
   function textLang(text) {
     const s = String(text || '');
     const arabic = (s.match(/[؀-ۿ]/g) || []).length;
@@ -430,7 +417,6 @@
     return romanHits / words > 0.12 ? 'roman' : 'en';
   }
 
-  /** Cleans a reply for speaking: no markdown, emojis, URLs or symbols. */
   function speakableText(text, kind) {
     let s = String(text || '');
     s = s.replace(/https?:\/\/\S+/g, ' ');
@@ -461,7 +447,6 @@
     return s.replace(/\s+/g, ' ').trim();
   }
 
-  /** Sindhi letters an Urdu voice does not know -> the nearest Urdu sound. */
   const SINDHI_TO_URDU = [
     ['ڪ', 'ک'], ['ڳ', 'گ'], ['ڱ', 'نگ'], ['ڻ', 'ن'], ['ٽ', 'ٹ'], ['ٺ', 'ٹھ'], ['ٿ', 'تھ'],
     ['ڏ', 'ڈ'], ['ڊ', 'ڈ'], ['ڍ', 'ڈھ'], ['ڌ', 'دھ'], ['ڙ', 'ڑ'], ['ڀ', 'بھ'], ['ڄ', 'ج'],
@@ -475,7 +460,6 @@
     return out;
   }
 
-  /** Splits text into short sentences (long utterances get cut off in Chrome). */
   function chunkText(text, max = 180) {
     const parts = String(text).split(/(?<=[.!?؟۔\n])\s+/);
     const out = [];
@@ -511,7 +495,6 @@
     }
   }
 
-  /** Closest real voice for a language; null when none exists (no fake substitutes). */
   function pickVoice(kind) {
     loadVoices();
     const by = (prefixes) => {
@@ -523,14 +506,10 @@
     };
     if (kind === 'ur') return by(['ur-pk', 'ur-in', 'ur']);
     if (kind === 'sd') return by(['sd-pk', 'sd-in', 'sd']);
-    // Roman Urdu is written in English letters: South-Asian English voices pronounce it best.
     if (kind === 'roman') return by(['en-pk', 'en-in', 'en-gb', 'en-us', 'en']);
     return by(['en-us', 'en-gb', 'en-pk', 'en-in', 'en']);
   }
 
-  // -------------------------------------------------------------------------
-  // Widget behaviour
-  // -------------------------------------------------------------------------
   function init() {
     const root = buildWidget();
     const launcher = root.querySelector('.apna-ai-launcher');
@@ -566,7 +545,6 @@
       sd: ['سٺ لک تائين گهر', 'مڪلي ۾ پلاٽ', 'ڪرائي تي گهر', 'ٺٽي ۾ پلاٽ جي سراسري قيمت'],
     };
 
-    // ---- language & labels -------------------------------------------------
     function applyLabels() {
       langSelect.value = lang;
       langLabel.textContent = t('language');
@@ -585,7 +563,6 @@
       updatePlayer();
     }
 
-    // ---- messages ------------------------------------------------------------
     let msgSeq = 0;
     function renderMessage(role, text) {
       const cls = role === 'user' ? 'user' : role === 'error' ? 'error' : role === 'notice' ? 'notice' : 'bot';
@@ -642,7 +619,6 @@
       renderChips();
     }
 
-    // ---- speech output ---------------------------------------------------------
     const speech = { id: null, btn: null, queue: [], paused: false };
 
     function setSpeakBtn(btn, speaking) {
@@ -679,13 +655,12 @@
 
     let sdTagShown = false;
 
-    /** Notice with a button: "listen to this Sindhi reply with the Urdu voice". */
     function offerUrduVoiceForSindhi(id, text, btn) {
       const msg = renderMessage('notice', t('sdNoVoiceTry'));
       const use = el('button', 'apna-ai-notice-btn', `${ICON_SPEAKER}<span>${escapeHtml(t('sdUseUrdu'))}</span>`);
       use.type = 'button';
       use.addEventListener('click', () => {
-        setPref('apna_ai_sd_via_ur', '1'); // remember: read later Sindhi replies the same way
+        setPref('apna_ai_sd_via_ur', '1');
         use.disabled = true;
         speakMessage(id, text, btn);
       });
@@ -698,14 +673,12 @@
         notice(t('noTts'));
         return;
       }
-      if (speech.id === id) return; // never speak the same reply twice at once
+      if (speech.id === id) return;
       stopSpeaking();
       const kind = textLang(text);
       let voice = pickVoice(kind);
       let viaUrdu = false;
       if (!voice && kind === 'sd') {
-        // No browser ships a Sindhi voice. Offer the Urdu voice openly (opt-in),
-        // never as if it were real Sindhi pronunciation.
         const urVoice = pickVoice('ur');
         if (!urVoice) {
           notice(t('noSdVoice'));
@@ -723,12 +696,11 @@
         }
       }
       if (!voice) {
-        // No real voice for this language: say so instead of faking it.
         notice(kind === 'sd' ? t('noSdVoice') : kind === 'ur' ? t('noUrVoice') : t('noEnVoice'));
         return;
       }
       let spoken = speakableText(text, kind);
-      if (viaUrdu) spoken = sindhiForUrduVoice(spoken); // after units are added, so they are converted too
+      if (viaUrdu) spoken = sindhiForUrduVoice(spoken);
       const chunks = chunkText(spoken);
       if (!chunks.length) return;
       speech.id = id;
@@ -772,9 +744,6 @@
     });
     playerStop.addEventListener('click', stopSpeaking);
 
-    // ---- speech input ------------------------------------------------------------
-    // The browser recognises ONE language at a time, so the mic always shows
-    // which language it is listening in and lets the visitor switch it.
     let recognition = null;
     let isListening = false;
     let finalTranscript = '';
@@ -787,7 +756,6 @@
     const micHint = root.querySelector('.apna-ai-mic-langs-hint');
     const BADGE = { ur: 'UR', en: 'EN', sd: 'SD' };
 
-    /** Language the mic listens in: the chosen language, or in Auto the last one used. */
     function currentMicKey() {
       if (lang !== 'auto') return lang;
       const saved = pref('apna_ai_mic_auto', '');
@@ -826,7 +794,6 @@
       else notice(t('generic'));
     }
 
-    /** Recognition codes to try, the last one that worked first. Sindhi falls back to the Urdu engine. */
     function sttCandidates(k) {
       let list = LANGS[k].stt.slice();
       if (k === 'sd') list = list.concat(LANGS.ur.stt);
@@ -858,7 +825,7 @@
       micLang = candidates[0];
       if (micKey === 'sd' && micLang.startsWith('ur') && !sdNoticeShown) {
         sdNoticeShown = true;
-        notice(t('sdViaUrdu')); // be honest: Sindhi is heard through the Urdu engine
+        notice(t('sdViaUrdu'));
       }
       let gotResult = false;
       let unsupported = false;
@@ -875,7 +842,7 @@
 
       recognition.onresult = (e) => {
         gotResult = true;
-        setPref(`apna_ai_stt_${micKey}`, micLang); // this code works here: use it first next time
+        setPref(`apna_ai_stt_${micKey}`, micLang);
         let interim = '';
         for (let i = e.resultIndex; i < e.results.length; i++) {
           const r = e.results[i];
@@ -886,20 +853,17 @@
       };
       recognition.onerror = (e) => {
         if (switching) return;
-        // Edge/Chrome report an unsupported code as "network" or
-        // "language-not-supported": try the next code for the same language.
         if (!gotResult && (e.error === 'network' || e.error === 'language-not-supported') && candidates.length > 1) {
           unsupported = true;
           return;
         }
-        gotResult = true; // the error explains itself
+        gotResult = true;
         setListeningUI(false);
         micError(e.error);
       };
       recognition.onend = () => {
         recognition = null;
         if (switching) {
-          // The visitor picked another language while listening: start again in it.
           switching = false;
           finalTranscript = '';
           transcriptEl.textContent = '';
@@ -908,7 +872,7 @@
           return;
         }
         if (unsupported) {
-          startListening(candidates.slice(1)); // keep the listening panel open
+          startListening(candidates.slice(1));
           return;
         }
         const wasListening = isListening;
@@ -931,7 +895,6 @@
       }
     }
 
-    /** Switch the listening language (while listening it restarts in the new one). */
     function chooseMicLang(k) {
       if (lang === 'auto') setPref('apna_ai_mic_auto', k);
       else {
@@ -956,7 +919,7 @@
     function stopListening() {
       if (recognition) {
         try {
-          recognition.stop(); // keeps what was said so far and sends it
+          recognition.stop();
         } catch (e) {}
       }
     }
@@ -965,7 +928,6 @@
     micBtn.addEventListener('click', () => (isListening ? stopListening() : startListening()));
     listeningStop.addEventListener('click', stopListening);
 
-    // ---- history panel ----------------------------------------------------------
     function showChat() {
       historyPanel.hidden = true;
       box.hidden = false;
@@ -1097,7 +1059,6 @@
       setPref('apna_ai_lang', lang);
       stopSpeaking();
       applyLabels();
-      // Refresh the welcome line and suggestions in the new language.
       const first = box.querySelector('.apna-ai-msg.bot .apna-ai-msg-text');
       if (first && !history.length) renderAll();
       else renderChips();
@@ -1109,13 +1070,12 @@
     });
 
     applyLabels();
-    // Welcome shows straight away; saved history loads when the chat is opened.
     renderMessage('bot', welcomeText());
     renderChips();
 
     async function handleSend(opts = {}) {
       const text = input.value.trim();
-      if (!text || busy) return; // no duplicate requests while one is running
+      if (!text || busy) return;
       busy = true;
       await loadInitial();
       showChat();

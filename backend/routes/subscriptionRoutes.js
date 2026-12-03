@@ -10,8 +10,6 @@ const {
   cancelRequest,
 } = require('../controllers/subscriptionController');
 
-// Receipt is optional at the router level (free plans don't need one);
-// the controller requires it for paid plans.
 const receiptIfAny = (req, res, next) => {
   if (!req.is('multipart/form-data')) return next();
   upload.receipt.single('receipt')(req, res, (err) => {

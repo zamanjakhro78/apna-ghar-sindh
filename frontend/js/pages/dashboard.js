@@ -54,7 +54,7 @@
       el.innerHTML =
         `<div class="welcome">
           <div><div class="date">${escapeHtml(new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }))}</div>
-            <h2>${C.greeting()}, ${escapeHtml(String(user.full_name || 'there').split(' ')[0])} 👋</h2>
+            <h2>${C.greeting()}, ${escapeHtml(String(user.full_name || 'there').split(' ')[0])}</h2>
             <p>${buyer ? 'Find your next home in Thatta, Makli and Gharo.' : 'Manage your properties and see how they are doing.'}</p></div>
           <div class="welcome-actions">
             ${canListProperty(user) ? `<a href="add-property.html" class="primary">${C.icon('plus', 15)} Add Property</a>` : ''}
@@ -122,7 +122,7 @@
           : emptyState(
               'No listings yet',
               canListProperty(getCurrentUser())
-                ? 'List your first property — it only takes a couple of minutes.'
+                ? 'List your first property. It only takes a couple of minutes.'
                 : 'Buyer accounts can browse, save and send inquiries.',
               canListProperty(getCurrentUser())
                 ? '<a href="add-property.html" class="btn btn-gold">Add Property</a>'
@@ -513,8 +513,8 @@
     }
 
     document.getElementById('panelSub').textContent = buyer
-      ? `Hi ${(user.full_name || '').split(' ')[0]} — here are your favourites, bookings, messages and profile.`
-      : `Hi ${(user.full_name || '').split(' ')[0]} — here are your listings, bookings, visit requests and messages.`;
+      ? `Hi ${(user.full_name || '').split(' ')[0]}, here are your favourites, bookings, messages and profile.`
+      : `Hi ${(user.full_name || '').split(' ')[0]}, here are your listings, bookings, visit requests and messages.`;
 
     initTabs((key) => {
       if (key !== 'messages') AppFeatures.stopPolling();

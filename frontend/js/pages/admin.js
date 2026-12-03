@@ -29,12 +29,12 @@
   const PROPERTY_TYPES = ['house', 'apartment', 'plot', 'commercial', 'farmhouse'];
   const INQUIRY_STATUS_LABELS = {
     new: 'New',
-    contacted: 'In progress — contacted',
-    visit_scheduled: 'In progress — visit scheduled',
-    negotiation: 'In progress — negotiation',
-    deal_closed: 'Resolved — deal closed',
-    closed: 'Resolved — closed',
-    cancelled: 'Resolved — cancelled',
+    contacted: 'In progress: contacted',
+    visit_scheduled: 'In progress: visit scheduled',
+    negotiation: 'In progress: negotiation',
+    deal_closed: 'Resolved: deal closed',
+    closed: 'Resolved: closed',
+    cancelled: 'Resolved: cancelled',
   };
 
   const S = {};
@@ -228,8 +228,8 @@
     el.innerHTML = `
       <div class="welcome">
         <div><div class="date">${h(today)}</div>
-          <h2>${C.greeting()}, ${h((me.full_name || 'Admin').split(' ')[0])} 👋</h2>
-          <p>${todo ? `You have <b style="color:#e0b46a">${todo} item${todo > 1 ? 's' : ''}</b> waiting for review today.` : 'Everything is up to date — nothing is waiting for review.'}</p></div>
+          <h2>${C.greeting()}, ${h((me.full_name || 'Admin').split(' ')[0])}</h2>
+          <p>${todo ? `You have <b style="color:#e0b46a">${todo} item${todo > 1 ? 's' : ''}</b> waiting for review today.` : 'Everything is up to date. Nothing is waiting for review.'}</p></div>
         <div class="welcome-actions">
           <button type="button" class="primary" data-goto="properties">${C.icon('plus', 15)} Add property</button>
           <button type="button" data-goto="payments">${C.icon('receipt', 15)} Payments</button>
@@ -251,7 +251,7 @@
       </div>
 
       <div class="ad-card"><div class="card-head"><h2>Needs attention</h2><small>Click to open</small></div>
-        ${quick ? `<div class="qa-grid">${quick}</div>` : `<div class="all-clear">${C.icon('check', 20)} All clear — nothing is waiting for you.</div>`}
+        ${quick ? `<div class="qa-grid">${quick}</div>` : `<div class="all-clear">${C.icon('check', 20)} All clear. Nothing is waiting for you.</div>`}
       </div>
 
       <div class="dash-grid g-21">
@@ -596,8 +596,8 @@
     }
     const me = getCurrentUser();
     const ownerOpts = [
-      [me.id, `${me.full_name} (me — admin)`],
-      ...agents.map((a) => [a.user_id, `${a.full_name} — agent`]),
+      [me.id, `${me.full_name} (me, admin)`],
+      ...agents.map((a) => [a.user_id, `${a.full_name} (agent)`]),
     ];
     if (id && !ownerOpts.some(([v]) => String(v) === String(p.owner_id)))
       ownerOpts.unshift([p.owner_id, `${p.owner_name} (current owner)`]);
@@ -633,7 +633,7 @@
       </form>
       ${
         id
-          ? `<div style="margin-top:1.1rem;"><label class="form-label">Photos — the first photo is the cover</label><div id="pfImages"></div>
+          ? `<div style="margin-top:1.1rem;"><label class="form-label">Photos (the first photo is the cover)</label><div id="pfImages"></div>
         <div style="margin-top:.6rem;"><input type="file" id="pfAdd" accept="image/jpeg,image/png,image/webp" multiple style="display:none">
         <button type="button" class="btn btn-outline btn-sm" id="pfAddBtn">+ Upload photos</button></div></div>`
           : ''
@@ -852,7 +852,7 @@
             if (
               !(await confirmDialog(
                 `Delete ${u.full_name}?`,
-                `This permanently deletes the account and its ${u.property_count} listing(s), favourites, inquiries and reviews. This cannot be undone — suspend the account instead if you only want to block access.`,
+                `This permanently deletes the account and its ${u.property_count} listing(s), favourites, inquiries and reviews. This cannot be undone. Suspend the account instead if you only want to block access.`,
                 'Delete account'
               ))
             )
@@ -1373,7 +1373,7 @@
   }
   function planEditor(p, done) {
     const m = modal(
-      p ? `Edit plan — ${p.name}` : 'New plan',
+      p ? `Edit plan: ${p.name}` : 'New plan',
       `<form id="plf" class="ad-form two">
       ${field('Plan name *', `<input class="form-input" name="name" maxlength="50" value="${h(p ? p.name : '')}">`)}${field('Price (PKR) *', `<input class="form-input" type="number" min="0" name="price_pkr" value="${h(p ? p.price_pkr : 0)}">`)}
       ${field('Duration (days) *', `<input class="form-input" type="number" min="1" name="billing_cycle_days" value="${h(p ? p.billing_cycle_days : 30)}">`)}${field('Active listing limit (empty = unlimited)', `<input class="form-input" type="number" min="0" name="listing_limit" value="${p && p.listing_limit !== null ? h(p.listing_limit) : ''}">`)}
@@ -1422,7 +1422,6 @@
     return `<span class="pill pill-${h(c)}">${h(l)}</span>`;
   };
 
-  // Receipts are private, so they are fetched with the admin's token and shown as a data: URL.
   async function receiptDataUrl(id) {
     const res = await fetch(`${API_BASE}/admin/payment-requests/${id}/receipt`, {
       headers: { Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY)}` },
@@ -1522,7 +1521,7 @@
     if (op === 'view') {
       const pending = x.status === 'pending';
       const m = modal(
-        `Receipt — ${x.full_name}`,
+        `Receipt: ${x.full_name}`,
         `<div class="ad-sub-note" style="margin-bottom:.6rem;">${h(x.plan_name || '')} plan · <strong>${money(x.amount)}</strong> · ${h(PAY_LABELS[x.payment_method] || x.payment_method || '')} · TID <strong>${h(x.payment_reference || '—')}</strong> · sent ${formatDate(x.created_at)}</div>
          <div id="rcBox" style="text-align:center;"><div class="ad-loading"><span class="ad-spin"></span>Loading receipt…</div></div>`,
         pending
@@ -1572,7 +1571,7 @@
               'Payment not received in our account',
               'Amount does not match the plan price',
               'Transaction ID (TID) does not match',
-              'Receipt is not clear — please upload a clearer screenshot',
+              'Receipt is not clear, please upload a clearer screenshot',
               'Other',
             ],
             'Payment not received in our account'
@@ -1584,7 +1583,7 @@
       m.el.querySelector('#rjGo').onclick = async () => {
         const pick = $('rjPick').value;
         const extra = $('rjNote').value.trim();
-        const reason = pick === 'Other' ? extra : extra ? `${pick} — ${extra}` : pick;
+        const reason = pick === 'Other' ? extra : extra ? `${pick}: ${extra}` : pick;
         if (!reason) return m.err('Please write the reason.');
         if (
           await act(null, () => api.put(`/admin/payment-requests/${x.id}/reject`, { reason }), 'Payment rejected')
@@ -1600,12 +1599,12 @@
   async function planAssigner(a, done) {
     const plans = (await api.get('/admin/plans')).data || [];
     const m = modal(
-      `Change plan — ${a.full_name}`,
+      `Change plan: ${a.full_name}`,
       `<p class="ad-sub-note" style="margin-bottom:.8rem;">Current plan: <strong>${h(a.plan_name || 'Free')}</strong>. Use this for offline/cash payments or to give a plan as a gift. It is recorded with Rs. 0 so it does not change revenue.</p>
        <div class="ad-form">${field(
          'Plan',
          `<select class="form-select" id="paPlan">${opts(
-           plans.map((p) => [p.id, `${p.name} — ${Number(p.price_pkr) ? money(p.price_pkr) : 'Free'}`]),
+           plans.map((p) => [p.id, `${p.name}: ${Number(p.price_pkr) ? money(p.price_pkr) : 'Free'}`]),
            a.plan_id
          )}</select>`
        )}${field('Days (paid plans only)', '<input class="form-input" id="paDays" type="number" min="1" max="3650" value="30">')}</div>`,
@@ -1721,7 +1720,7 @@
       ];
       const cell = (v) => {
         let t = v === null || v === undefined ? '' : String(v);
-        if (/^[=+\-@]/.test(t)) t = "'" + t; // stop spreadsheet formula injection
+        if (/^[=+\-@]/.test(t)) t = "'" + t;
         return '"' + t.replace(/"/g, '""') + '"';
       };
       const csv = [cols.map((c) => cell(c[1])).join(',')]
@@ -1790,7 +1789,7 @@
     let preview = c ? cityImage(c) : CITY_FALLBACK_IMAGE;
     const previewFallback = c ? cityDefaultImage(c) : CITY_FALLBACK_IMAGE;
     const m = modal(
-      c ? `Edit city — ${c.name}` : 'Add city',
+      c ? `Edit city: ${c.name}` : 'Add city',
       `<form id="cf" class="ad-form">
       ${field('City name *', `<input class="form-input" name="name" maxlength="100" value="${h(c ? c.name : '')}">`)}
       ${field('Description', `<textarea class="form-textarea" name="description" rows="3" maxlength="1000">${h((c && c.description) || '')}</textarea>`)}
@@ -1927,7 +1926,6 @@
   }
 
 
-  // ---------- Announcements ----------
   const AUDIENCE_LABELS = { all: 'Everyone', agents: 'Agents only', users: 'Users only' };
   async function loadAnnouncements() {
     const el = pane('announcements');
@@ -1938,7 +1936,7 @@
     el.innerHTML = `
       <div class="dash-grid g-21" style="align-items:start">
         <div class="ad-card">
-          <div class="card-head"><h2>New announcement</h2><small>Shows in everyone's 🔔 notifications</small></div>
+          <div class="card-head"><h2>New announcement</h2><small>Appears in the users' notifications</small></div>
           <form id="annForm" class="grid gap-3">
             ${field('Send to', `<div class="ad-chips" id="annAud" style="margin:0">${Object.entries(AUDIENCE_LABELS)
               .map(([k, l], i) => `<button type="button" class="ad-chip ${i === 0 ? 'is-on' : ''}" data-aud="${k}">${l} <b>${formatNumber(cnt[k] || 0)}</b></button>`)
@@ -2049,7 +2047,7 @@
     });
     $('adTitle').textContent = TITLES[key][0];
     $('adSub').textContent = TITLES[key][1];
-    document.title = `${TITLES[key][0]} — Admin — APNA GHAR`;
+    document.title = `${TITLES[key][0]} | Admin | APNA GHAR`;
     if (push) history.replaceState(null, '', `#${key}`);
     document.body.classList.remove('ad-open');
     const grp = document.querySelector(`.ad-item[data-tab="${key}"]`).closest('.ad-group');
@@ -2058,7 +2056,6 @@
     load(key);
   }
 
-  // Top-bar notification bell with a dropdown of the latest notifications
   function initAdminBell() {
     const wrap = $('adBellWrap'),
       bell = $('adBell'),

@@ -2,15 +2,10 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-// Where uploaded files live. Locally: backend/uploads and backend/private_uploads.
-// On a host, set STORAGE_DIR to a persistent disk/volume (e.g. /data) so photos
-// survive restarts and redeploys; the photos shipped with the project are copied
-// there on first start.
 const BUNDLED_UPLOADS = path.join(__dirname, '..', 'uploads');
 const STORAGE_DIR = process.env.STORAGE_DIR ? path.resolve(process.env.STORAGE_DIR) : '';
 const UPLOAD_ROOT = STORAGE_DIR ? path.join(STORAGE_DIR, 'uploads') : BUNDLED_UPLOADS;
 
-// Copy files that exist in the project but not yet on the volume (never overwrites).
 function seedFrom(src, dest) {
   if (!fs.existsSync(src)) return 0;
   fs.mkdirSync(dest, { recursive: true });
@@ -44,8 +39,6 @@ function ensureDir(sub) {
   return dir;
 }
 
-// Payment receipts are private: stored outside /uploads so they are never
-// served publicly; only admins can view them through an authenticated API.
 const PRIVATE_ROOT = STORAGE_DIR
   ? path.join(STORAGE_DIR, 'private_uploads')
   : path.join(__dirname, '..', 'private_uploads');

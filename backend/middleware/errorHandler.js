@@ -34,8 +34,6 @@ function errorHandler(err, req, res, _next) {
   console.error(err);
   const statusCode =
     err.statusCode && err.statusCode >= 400 && err.statusCode < 600 ? err.statusCode : 500;
-  // 4xx errors carry a message written for the user. For 5xx (unexpected crashes)
-  // the real error is only logged on the server, never shown to the visitor.
   res.status(statusCode).json({
     success: false,
     message:

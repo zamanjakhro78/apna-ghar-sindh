@@ -141,7 +141,6 @@
       if (extra) extra.style.display = r === 'agent' ? 'flex' : 'none';
     }
 
-    // Cities for the agent "city you work in" dropdown
     const citySel = document.getElementById('agent_city');
     if (citySel) {
       api

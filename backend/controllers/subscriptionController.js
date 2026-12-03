@@ -25,7 +25,6 @@ async function getPlans(req, res, next) {
   }
 }
 
-// GET /api/subscriptions/payment-info — where agents send the money.
 function getPaymentInfo(req, res) {
   res.json({ success: true, data: { accounts: plans.paymentAccounts() } });
 }
@@ -52,7 +51,6 @@ async function getMySubscription(req, res, next) {
     const subscription = rows[0];
     const effective = await plans.getEffectivePlan(req.user.id);
     if (effective && effective.expired) {
-      // Paid plan ran out: show the Free plan the agent is really on now.
       Object.assign(subscription, {
         plan_id: effective.plan_id,
         code: effective.code,
@@ -95,9 +93,6 @@ async function getMySubscription(req, res, next) {
   }
 }
 
-// POST /api/subscriptions/subscribe  (multipart: plan_code, payment_method, payment_reference, receipt)
-// Free plan: switches right away. Paid plan: creates a PENDING request with the
-// payment receipt; the plan only becomes active after an admin approves it.
 async function subscribe(req, res, next) {
   const file = req.file;
   try {
@@ -142,7 +137,6 @@ async function subscribe(req, res, next) {
       });
     }
 
-    // ---- Paid plan: manual payment with receipt ----
     const method = String(req.body.payment_method || '')
       .trim()
       .toLowerCase();
@@ -214,7 +208,6 @@ async function subscribe(req, res, next) {
   }
 }
 
-// DELETE /api/subscriptions/request — agent cancels their own pending request.
 async function cancelRequest(req, res, next) {
   try {
     const { rows } = await db.query(

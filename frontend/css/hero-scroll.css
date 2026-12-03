@@ -1,12 +1,5 @@
-/* ============================================================
-   Cinematic scroll-driven hero  (homepage only)
-   Palette: charcoal #252525 · dark #1A1A1A · bronze #B7791F · white #FAF9F8 · grey #4A5568
-   Default (no JS / reduced motion / data-saver) = static poster hero.
-   html.hs-scrub (set by an inline <head> script) enables the pinned scroll track.
-   ============================================================ */
-
 .hs {
-  --hs-nav: 65px; /* navbar: 64px bar + 1px border */
+  --hs-nav: 65px;
   position: relative;
   background: #1a1a1a;
   color: #faf9f8;
@@ -21,7 +14,6 @@
   background: #1a1a1a;
 }
 
-/* ---- Scrub mode: tall track + sticky stage ---- */
 html.hs-scrub .hs {
   height: 620vh;
 }
@@ -32,11 +24,10 @@ html.hs-scrub .hs__stage {
 }
 @media (max-width: 768px) {
   html.hs-scrub .hs {
-    height: 420vh; /* shorter scroll on phones */
+    height: 420vh;
   }
 }
 
-/* ---- Media layers ---- */
 .hs__poster,
 .hs__canvas {
   position: absolute;
@@ -55,7 +46,6 @@ html.hs-scrub .hs__stage {
   }
 }
 
-/* Legibility gradients (subtle, brand charcoal) */
 .hs__shade {
   position: absolute;
   inset: 0;
@@ -73,7 +63,6 @@ html.hs-scrub .hs__stage {
   }
 }
 
-/* ---- Text scenes ---- */
 .hs__scenes {
   position: absolute;
   inset: 0;
@@ -99,7 +88,7 @@ html.hs-scrub .hs__stage {
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1.4rem;
-  color: #e2b469; /* lighter bronze tint for contrast over bright frames */
+  color: #e2b469;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -175,7 +164,6 @@ html.hs-scrub .hs__stage {
   outline-offset: 3px;
 }
 
-/* Mobile: anchor copy to the lower third, image stays visible above */
 @media (max-width: 768px) {
   .hs__scenes {
     align-items: flex-end;
@@ -206,7 +194,6 @@ html.hs-scrub .hs__stage {
   }
 }
 
-/* ---- Scroll cue + progress ---- */
 .hs__cue {
   position: absolute;
   left: clamp(1.25rem, 6vw, 6rem);
@@ -269,7 +256,6 @@ html.hs-scrub .hs__stage {
   transform-origin: left center;
 }
 
-/* ---- Static fallback (no JS, reduced motion, data-saver): poster + scene 1 + CTA ---- */
 html:not(.hs-scrub) .hs__scene--2,
 html:not(.hs-scrub) .hs__scene--3,
 html:not(.hs-scrub) .hs__scene--4,

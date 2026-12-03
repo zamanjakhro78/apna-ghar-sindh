@@ -1,5 +1,3 @@
-// Shared subscription-plan logic: free plan lookup, expiry, reminders,
-// featured-boost credits and notifying agents (in-app + email).
 const db = require('../config/db');
 const { createNotification } = require('../controllers/notificationController');
 const { sendNoticeEmail } = require('./mailer');
@@ -14,14 +12,12 @@ async function getFreePlan() {
   return rows[0] || null;
 }
 
-// A paid plan only counts while it has not expired. Free plans never expire.
 function isPlanActive(row) {
   if (!row || row.plan_id === null || row.plan_id === undefined) return false;
   if (Number(row.price_pkr || 0) === 0) return true;
   return !!row.plan_expires_at && new Date(String(row.plan_expires_at).replace(' ', 'T')) > new Date();
 }
 
-// The plan an agent can actually use right now (falls back to Free after expiry).
 async function getEffectivePlan(agentUserId) {
   const { rows } = await db.query(
     `SELECT a.id AS agent_id, a.plan_id, a.plan_started_at, a.plan_expires_at,
@@ -46,7 +42,6 @@ async function getEffectivePlan(agentUserId) {
   };
 }
 
-// Featured boosts used in the current plan period (max last 30 days).
 async function boostUsage(agentId, planStartedAt, credits) {
   const { rows } = await db.query(
     `SELECT COUNT(*) AS n FROM transactions
@@ -59,7 +54,6 @@ async function boostUsage(agentId, planStartedAt, credits) {
   return { used, total, left: Math.max(0, total - used) };
 }
 
-// In-app notification + (best effort) email to the agent.
 async function notifyAgentUser(userId, { type, title, message, emailLines }) {
   await createNotification({ userId, type, title, message });
   try {
@@ -77,7 +71,6 @@ async function notifyAdmins(title, message) {
   for (const r of rows) await createNotification({ userId: r.id, type: 'payment', title, message });
 }
 
-// Paid plans that have run out drop back to the Free plan.
 async function downgradeExpiredPlans() {
   try {
     const free = await getFreePlan();
@@ -102,7 +95,6 @@ async function downgradeExpiredPlans() {
   }
 }
 
-// One reminder per plan period, 3 days before a paid plan ends.
 async function sendExpiryReminders() {
   try {
     const { rows } = await db.query(
@@ -127,8 +119,6 @@ async function sendExpiryReminders() {
   }
 }
 
-// Payment accounts shown to agents. Set PAYMENT_ACCOUNTS in .env as
-// "Method|Account number|Account title;Method|Account number|Account title".
 function paymentAccounts() {
   const raw =
     process.env.PAYMENT_ACCOUNTS ||

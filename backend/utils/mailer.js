@@ -2,10 +2,6 @@ const path = require('path');
 const fs = require('fs');
 const nodemailer = require('nodemailer');
 
-// Two ways to send email:
-//  1) SMTP (e.g. a Gmail app password) — works locally and on most servers.
-//  2) Brevo's HTTPS API (set BREVO_API_KEY) — for hosts that block SMTP ports,
-//     as many free hosting plans do. Brevo's free plan allows 300 emails a day.
 let transporter = null;
 
 function usesBrevo() {
@@ -41,7 +37,6 @@ const LOGO_PATH = path.join(
   'logo.png'
 );
 
-// "Apna Ghar <me@example.com>" -> { name, email }
 function fromAddress() {
   const raw = process.env.MAIL_FROM || `Apna Ghar <${process.env.SMTP_USER || ''}>`;
   const m = raw.match(/^\s*"?([^"<]*)"?\s*<([^>]+)>\s*$/);
@@ -56,13 +51,11 @@ function logoTag(src) {
     : '<div style="font-size:20px;font-weight:800;letter-spacing:2px;color:#1A1A1A;">APNA GHAR</div>';
 }
 
-// Public URL of the logo, used when the email can't carry an attached image.
 function hostedLogo() {
   const base = (process.env.APP_URL || '').replace(/\/$/, '');
   return /^https:\/\//.test(base) ? `${base}/assets/images/brand/logo.png` : '';
 }
 
-// Sends one email. `html` may contain {{LOGO}}, which becomes the logo image.
 async function deliver({ to, toName, subject, text, html }) {
   if (usesBrevo()) {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -133,7 +126,7 @@ function otpHtml(name, otp, minutes, purpose) {
 async function sendOtpEmail(to, name, otp, minutes, purpose = 'register') {
   if (!isConfigured()) {
     if (process.env.OTP_DEV_CONSOLE === 'true') {
-      console.log(`[DEV ONLY] Email OTP for ${to}: ${otp}`);
+      console.log(`Development OTP for ${to}: ${otp}`);
       return { dev: true };
     }
     const err = new Error(
@@ -156,8 +149,6 @@ async function sendOtpEmail(to, name, otp, minutes, purpose = 'register') {
   return { dev: false };
 }
 
-// Simple branded notice email (plan approved/rejected/expiring...).
-// Silently skipped when email is not configured.
 async function sendNoticeEmail(to, name, subject, lines) {
   if (!isConfigured() || !to) return { skipped: true };
   const esc = (t) => String(t || '').replace(/[<>&"]/g, '');
@@ -179,7 +170,7 @@ async function sendNoticeEmail(to, name, subject, lines) {
   await deliver({
     to,
     toName: name,
-    subject: `${subject} — Apna Ghar`,
+    subject: `${subject} | Apna Ghar`,
     text: `Hi ${name || 'there'},\n\n${subject}\n\n${(lines || []).join('\n')}\n\n${appUrl}/agent-panel.html`,
     html,
   });

@@ -67,12 +67,12 @@
         }
         ${c.agent_id ? `<a href="agent-detail.html?id=${c.agent_id}" class="btn btn-outline btn-block">View Agent Profile</a>` : ''}
       </div>
-      ${!telUrl && !waUrl ? '<p class="form-hint">No phone number was provided for this listing — send an inquiry below instead.</p>' : ''}
+      ${!telUrl && !waUrl ? '<p class="form-hint">No phone number was provided for this listing. Send an inquiry below instead.</p>' : ''}
     </div>`;
   }
 
   function render(p) {
-    document.title = `${p.title} — APNA GHAR`;
+    document.title = `${p.title} | APNA GHAR`;
     document.getElementById('crumbTitle').textContent = p.title;
 
     const images =
@@ -221,7 +221,7 @@
               <button type="submit" class="btn btn-gold btn-block" id="inquirySubmit">Send Inquiry</button>
             </form>
             <div class="form-success" id="inquirySent" style="display:none;margin-top:.75rem;">
-              Inquiry sent — the owner will be in touch soon.
+              Inquiry sent. The owner will be in touch soon.
             </div>
           </div>
         </div>
@@ -379,7 +379,6 @@
     const grid = document.getElementById('similarGrid');
     skeletonCards(grid, 4);
     try {
-      // Best matches first: same city + type, then same type anywhere, then same city.
       const type = encodeURIComponent(p.property_type || '');
       const city = p.city_id ? encodeURIComponent(p.city_id) : '';
       const queries = [

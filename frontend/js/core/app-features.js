@@ -1,6 +1,3 @@
-// Bookings, visit requests and messages for the user dashboard and agent panel.
-// Same data the mobile app uses (/api/bookings, /api/tours, /api/messages).
-// Depends on api.js and panel-common.js.
 const AppFeatures = (function () {
   'use strict';
 
@@ -40,8 +37,6 @@ const AppFeatures = (function () {
       showToast(err.message, true);
     }
   }
-
-  /* ------------------------------------------------------------- bookings */
 
   async function loadBookings(key) {
     const el = pane(key);
@@ -140,8 +135,6 @@ const AppFeatures = (function () {
     }
   }
 
-  /* --------------------------------------------------------------- visits */
-
   async function loadVisits(key) {
     const el = pane(key);
     paneLoading(key);
@@ -217,8 +210,6 @@ const AppFeatures = (function () {
       paneError(key, err.message);
     }
   }
-
-  /* ------------------------------------------------------------- messages */
 
   let pollTimer = null;
   let openThreadId = null;
@@ -347,7 +338,7 @@ const AppFeatures = (function () {
                 </div>`
               )
               .join('')
-          : '<div class="ag-chat-empty">Say hello 👋</div>';
+          : '<div class="ag-chat-empty">No messages yet</div>';
         body.scrollTop = body.scrollHeight;
         api.put(`/messages/threads/${thread.id}/read`, {}).catch(() => {});
       } catch (err) {
@@ -383,7 +374,6 @@ const AppFeatures = (function () {
     });
   }
 
-  // Badge counts on page load, without opening the tabs.
   async function primeCounts(keys) {
     try {
       const lister = isLister();
@@ -400,7 +390,6 @@ const AppFeatures = (function () {
         [...(bm.data || []), ...(br.data || [])].filter((b) => b.status === 'upcoming').length
       );
     } catch {
-      /* counts are optional */
     }
   }
 

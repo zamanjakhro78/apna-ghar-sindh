@@ -87,7 +87,7 @@ async function submitAgentReview(req, res, next) {
     await recomputeAgentRating(agentId);
     res.status(created ? 201 : 200).json({
       success: true,
-      message: created ? 'Thank you — your review was posted.' : 'Your review was updated.',
+      message: created ? 'Thank you, your review was posted.' : 'Your review was updated.',
     });
   } catch (err) {
     next(err);

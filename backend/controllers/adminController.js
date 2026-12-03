@@ -93,7 +93,6 @@ async function getDashboardStats(req, res, next) {
        GROUP BY month ORDER BY month ASC`
     );
 
-    // Agents on each plan (expired paid plans count as Free)
     const planMix = await db.query(
       `SELECT sp.name, sp.price_pkr, sp.sort_order,
               SUM(CASE WHEN a.id IS NOT NULL AND (sp.price_pkr = 0 OR a.plan_expires_at > NOW()) THEN 1 ELSE 0 END) AS count
@@ -120,7 +119,6 @@ async function getDashboardStats(req, res, next) {
         ORDER BY listings DESC, views DESC LIMIT 5`
     );
 
-    // Latest things that happened on the site, newest first
     const activity = await db.query(
       `(SELECT 'listing' AS kind, p.title AS subject, u.full_name AS actor, p.created_at AS at
           FROM properties p JOIN users u ON u.id = p.owner_id ORDER BY p.created_at DESC LIMIT 6)

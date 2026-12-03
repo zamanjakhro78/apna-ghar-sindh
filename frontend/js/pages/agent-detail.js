@@ -5,7 +5,7 @@
   const id = qs('id');
 
   function render(a) {
-    document.title = `${a.full_name} — APNA GHAR`;
+    document.title = `${a.full_name} | APNA GHAR`;
     const waUrl = buildWhatsAppUrl(
       a.whatsapp || a.phone,
       `Hi ${a.full_name}, I saw your profile on Apna Ghar and wanted to get in touch.`
@@ -101,7 +101,7 @@
         </div>`
             )
             .join('')
-        : '<p style="color:#9A9690;font-size:.85rem;">No reviews yet — you could be the first to write one.</p>';
+        : '<p style="color:#9A9690;font-size:.85rem;">No reviews yet. Be the first to write one.</p>';
     } catch (e) {
       list.innerHTML = '';
     }

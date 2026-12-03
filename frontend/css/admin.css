@@ -728,7 +728,6 @@ body.admin {
   line-height: 1.6;
 }
 
-/* Top bar: view site, bell, profile */
 .ad-top-btn {
   display: inline-flex;
   align-items: center;

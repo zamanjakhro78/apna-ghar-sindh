@@ -1,8 +1,6 @@
 const express = require('express');
 const { rateLimit, ipKeyGenerator } = require('express-rate-limit');
 
-// Count failed logins per IP *and* email, so one person typing a wrong
-// password on shared university Wi-Fi can't lock everyone else out.
 const ipAndEmail = (req) =>
   `${ipKeyGenerator(req.ip)}|${String((req.body && req.body.email) || '').trim().toLowerCase()}`;
 const router = express.Router();
@@ -18,9 +16,6 @@ const otpLimiter = rateLimit({
     message: 'Too many verification requests. Please try again in a few minutes.',
   },
 });
-// Stops password guessing: after 10 failed login attempts for one email from
-// one IP in 15 minutes, further attempts are blocked for the rest of that window.
-// Successful logins don't count.
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 10,
@@ -34,7 +29,6 @@ const loginLimiter = rateLimit({
   },
 });
 
-// Limits account creation / password resets per email from one IP.
 const accountLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
   max: 20,

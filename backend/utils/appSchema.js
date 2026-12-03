@@ -1,6 +1,3 @@
-// Tables used by the mobile app features (bookings, tours, chat, property reviews).
-// Created automatically on server start by ensureSchema(); the same SQL is in
-// database/migrations/007_mobile_app_features.sql for manual setup.
 const APP_TABLES = [
   `CREATE TABLE IF NOT EXISTS property_reviews (
     id            INT UNSIGNED  NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -91,7 +88,6 @@ const APP_TABLES = [
     CONSTRAINT fk_chatmsg_sender FOREIGN KEY (sender_id) REFERENCES users(id)        ON DELETE CASCADE
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 
-  // Apna AI assistant: each signed-in user's saved conversations.
   `CREATE TABLE IF NOT EXISTS ai_conversations (
     id            INT UNSIGNED  NOT NULL AUTO_INCREMENT PRIMARY KEY,
     user_id       INT UNSIGNED  NOT NULL,

@@ -145,15 +145,10 @@ function resolveImage(path, fallback) {
   const fb = fallback || 'assets/images/properties/property-1.jpg';
   if (!path) return fb;
   if (/^(https?:|data:|blob:)/i.test(path)) return path;
-  // Server uploads start with "/" (e.g. /uploads/...). Anything else is a file
-  // shipped with the website itself (e.g. assets/images/...).
   if (path.charAt(0) !== '/') return path;
   return `${UPLOADS_BASE}${path}`;
 }
 
-// The server's Content-Security-Policy blocks inline onerror="..." handlers,
-// so broken images are handled here instead. Give an <img> a
-// data-fallback="url" to swap in a replacement, or data-hide-on-error to hide it.
 document.addEventListener(
   'error',
   function (e) {
@@ -436,8 +431,6 @@ function verifiedBadge() {
   return '<span class="verified-badge" title="Verified by APNA GHAR"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Verified</span>';
 }
 
-// Default artwork for each city: its best-known landmark. Used until an admin
-// uploads a real photo for the city.
 const CITY_LANDMARK_IMAGES = {
   thatta: 'assets/images/cities/thatta.svg',
   makli: 'assets/images/cities/makli.svg',
@@ -452,15 +445,12 @@ function cityDefaultImage(city) {
 function cityImage(city) {
   const fallback = cityDefaultImage(city);
   const url = city && city.image_url;
-  // Only uploaded photos (/uploads/...) or full URLs count as a real photo;
-  // old seed values like "assets/cities/x.svg" point to files that don't exist.
   if (url && (url.charAt(0) === '/' || /^https?:/i.test(url))) {
     return resolveImage(url, fallback);
   }
   return fallback;
 }
 
-// Where a notification should take the user when clicked (null = nowhere).
 function notificationLink(n) {
   const role = (getCurrentUser() || {}).role;
   const panel = role === 'agent' ? 'agent-panel.html' : role === 'admin' ? 'admin.html' : 'dashboard.html';
@@ -478,7 +468,6 @@ function notificationLink(n) {
   return null;
 }
 
-// Marks one notification read (fire and forget).
 function markNotificationRead(id) {
   if (!id) return;
   api.put(`/notifications/${id}/read`, {}).catch(function () {});

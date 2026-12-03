@@ -22,7 +22,6 @@ function initTabs(onChange) {
   const first = menu.querySelector('.side-menu-item').dataset.tab;
   activate(menu.querySelector(`[data-tab="${hash}"]`) ? hash : first, false);
 
-  // Navbar menu links like "agent-panel.html#leads" while already on that page
   window.addEventListener('hashchange', () => {
     const k = (location.hash || '').replace('#', '');
     if (menu.querySelector(`[data-tab="${k}"]`)) activate(k, false);

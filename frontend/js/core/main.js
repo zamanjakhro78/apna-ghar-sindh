@@ -34,7 +34,6 @@
   const navIcon = (n, s) =>
     `<svg width="${s || 16}" height="${s || 16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NAV_ICONS[n]}</svg>`;
 
-  // Links in the avatar menu, by role
   function menuLinks(user) {
     if (user.role === 'admin')
       return [
@@ -160,7 +159,6 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeAll();
     });
-    // Links to a tab on the page we're already on: switch tab instead of doing nothing.
     document.querySelectorAll('#navAuth .nav-dropdown a').forEach((a) => {
       a.addEventListener('click', () => closeAll());
     });
@@ -204,7 +202,7 @@
           (user.role === 'user' || user.role === 'owner'
             ? `<div class="nd-sep"></div><a href="dashboard.html#notifications">${navIcon('bell')}<span>See all notifications</span></a>`
             : '')
-        : '<div style="padding:1.2rem;text-align:center;color:#9a968e;font-size:.82rem;">You’re all caught up 🎉</div>';
+        : '<div style="padding:1.2rem;text-align:center;color:#9a968e;font-size:.82rem;">You’re all caught up</div>';
       list.querySelectorAll('[data-nid]').forEach((a) =>
         a.addEventListener('click', () => markNotificationRead(a.dataset.nid))
       );

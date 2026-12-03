@@ -28,8 +28,6 @@ const ensureSchema = require('./utils/ensureSchema');
 const ensureAdmin = require('./utils/ensureAdmin');
 const { downgradeExpiredPlans, sendExpiryReminders } = require('./utils/plans');
 
-// Refuse to start with a missing or weak JWT secret: anyone who guesses it
-// could forge login tokens (including admin ones).
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
   console.error('JWT_SECRET in backend/.env is missing or too short (use at least 32 random characters).');
   process.exit(1);
@@ -37,9 +35,6 @@ if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
 
 const app = express();
 
-// On a hosting platform (Railway, Render...) requests arrive through the host's
-// proxy. Trusting one proxy hop lets rate limits see each visitor's real IP
-// instead of treating everyone as one IP (which would block all logins at once).
 if (process.env.TRUST_PROXY || process.env.NODE_ENV === 'production') {
   app.set('trust proxy', Number(process.env.TRUST_PROXY || 1));
 }
@@ -47,7 +42,6 @@ if (process.env.TRUST_PROXY || process.env.NODE_ENV === 'production') {
 app.use(
   helmet({
     crossOriginResourcePolicy: false,
-    // Allow the Google Maps embed (Contact page) and Google Sign-In (login/register)
     contentSecurityPolicy: {
       directives: {
         'script-src': ["'self'", 'https://accounts.google.com/gsi/client'],
@@ -77,7 +71,6 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
 
-// Generous limit: a whole university class may share one Wi-Fi IP.
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: Number(process.env.API_RATE_LIMIT || 2000),
@@ -94,7 +87,6 @@ app.use(
   })
 );
 
-// Used by the hosting platform to check the site is up (also checks the database).
 app.get('/api/health', async (req, res) => {
   let database = 'ok';
   try {
@@ -131,8 +123,6 @@ const FRONTEND_DIR = path.join(__dirname, '..', 'frontend');
 if (fs.existsSync(FRONTEND_DIR)) {
   app.use(express.static(FRONTEND_DIR, { extensions: ['html'] }));
 
-  // Unknown website pages get a friendly 404 page instead of raw JSON.
-  // API routes (/api/...) and uploads keep returning JSON 404s.
   const NOT_FOUND_PAGE = path.join(FRONTEND_DIR, '404.html');
   app.use((req, res, next) => {
     if (
@@ -161,15 +151,13 @@ async function unfeatureExpiredListings() {
   }
 }
 ensureSchema()
-  .then(() => console.log('Database schema check OK (email_otps, roles)'))
+  .then(() => console.log('Database schema ready'))
   .catch((err) => console.error('Schema check failed:', err.message))
   .then(() => ensureAdmin())
   .catch((err) => console.error('Admin account setup failed:', err.message))
   .finally(runHourlyJobs);
 setInterval(runHourlyJobs, 60 * 60 * 1000);
 
-// Hourly housekeeping: end expired featured boosts, move expired paid plans
-// back to Free, and remind agents 3 days before their plan ends.
 async function runHourlyJobs() {
   await unfeatureExpiredListings();
   await downgradeExpiredPlans();

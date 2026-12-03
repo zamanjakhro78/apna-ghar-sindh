@@ -201,8 +201,6 @@ async function listPurchases(req, res, next) {
 }
 
 
-// ---------- Manual payment requests (receipt upload → admin approval) ----------
-
 const REQUEST_SELECT = `
   t.id, t.amount, t.status, t.created_at, t.payment_method, t.payment_reference, t.note,
   t.confirmed_at, t.starts_at, t.expires_at, (t.receipt_url IS NOT NULL) AS has_receipt,
@@ -216,7 +214,6 @@ const REQUEST_FROM = `
   LEFT JOIN subscription_plans cp ON cp.id = a.plan_id
   LEFT JOIN users cb ON cb.id = t.confirmed_by`;
 
-// GET /api/admin/payment-requests?status=pending|success|failed
 async function listPaymentRequests(req, res, next) {
   try {
     const status = ['pending', 'success', 'failed'].includes(req.query.status)
@@ -257,7 +254,6 @@ async function listPaymentRequests(req, res, next) {
   }
 }
 
-// GET /api/admin/payment-requests/:id/receipt — the private receipt image.
 async function getReceipt(req, res, next) {
   try {
     const { rows } = await db.query('SELECT receipt_url FROM transactions WHERE id = ?', [
@@ -283,7 +279,6 @@ async function loadPending(id) {
   return rows[0] || null;
 }
 
-// PUT /api/admin/payment-requests/:id/approve
 async function approvePayment(req, res, next) {
   try {
     const t = await loadPending(req.params.id);
@@ -292,7 +287,6 @@ async function approvePayment(req, res, next) {
     if (!t.plan_id) return v.badRequest(res, 'The plan for this request no longer exists.', 409);
 
     const days = Number(t.billing_cycle_days) || 30;
-    // Renewing the same plan before it ends extends it; otherwise it starts today.
     const extend =
       Number(t.current_plan_id) === Number(t.plan_id) &&
       t.current_expires_at &&
@@ -326,7 +320,6 @@ async function approvePayment(req, res, next) {
   }
 }
 
-// PUT /api/admin/payment-requests/:id/reject  { reason }
 async function rejectPayment(req, res, next) {
   try {
     const reason = v.str(req.body.reason, 'Reason', { max: 250, required: true });
@@ -348,7 +341,6 @@ async function rejectPayment(req, res, next) {
   }
 }
 
-// PUT /api/admin/agents/:id/plan  { plan_id, days } — admin gives an agent a plan directly.
 async function assignPlan(req, res, next) {
   try {
     const agentId = Number(req.params.id) || 0;
@@ -398,7 +390,6 @@ async function assignPlan(req, res, next) {
   }
 }
 
-// GET /api/admin/revenue/export — every confirmed payment, for the CSV download.
 async function exportRevenue(req, res, next) {
   try {
     const { rows } = await db.query(

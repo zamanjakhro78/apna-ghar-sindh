@@ -76,14 +76,12 @@
   async function loadFeatured() {
     const grid = document.getElementById('featuredGrid');
     if (!grid) return;
-    // 4 cards per row x 3 rows on desktop
     const COUNT = 12;
     skeletonCards(grid, COUNT);
     try {
       const featured = await api.get(`/properties?featured=true&limit=${COUNT}`);
       let list = featured.data || [];
       if (list.length < COUNT) {
-        // Top up with the newest listings so the grid is always full
         const latest = await api.get(`/properties?limit=${COUNT * 2}`);
         const seen = new Set(list.map((p) => p.id));
         (latest.data || []).forEach((p) => {

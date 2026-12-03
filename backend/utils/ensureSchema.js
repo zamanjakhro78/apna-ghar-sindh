@@ -75,10 +75,8 @@ async function ensureSchema() {
     );
   }
 
-  // Manual payment receipts for subscription requests (admin approves them).
   await addColumnIfMissing('transactions', 'receipt_url', 'VARCHAR(255) NULL');
 
-  // Mobile app features: bookings, tours, chat, property reviews.
   for (const sql of APP_TABLES) {
     await db.query(sql);
   }

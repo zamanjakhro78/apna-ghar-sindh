@@ -4,7 +4,6 @@ const { createNotification } = require('./notificationController');
 async function createInquiry(req, res, next) {
   try {
     const { property_id, phone, message } = req.body;
-    // Signed-in users (e.g. the mobile app) may omit name/email: use their account.
     const name = req.body.name || (req.user && req.user.full_name);
     const email = req.body.email || (req.user && req.user.email);
 

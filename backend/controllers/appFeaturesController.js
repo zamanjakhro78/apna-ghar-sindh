@@ -1,5 +1,3 @@
-// Mobile app features: property reviews, tour requests, bookings, user-to-user chat.
-// Responses use camelCase field names because the Flutter app reads them directly.
 const crypto = require('crypto');
 const db = require('../config/db');
 const { createNotification } = require('./notificationController');
@@ -8,7 +6,6 @@ const bad = (res, message, status = 400) => res.status(status).json({ success: f
 const clean = (v, max) => String(v ?? '').trim().slice(0, max);
 const PHONE_RE = /^[+0-9][0-9\s-]{6,19}$/;
 
-// The person who answers for a listing: the assigned agent's user, else the owner.
 async function loadListing(propertyId) {
   const { rows } = await db.query(
     `SELECT p.id, p.title, p.price, p.purpose, p.property_type, p.address, p.status, p.owner_id,
@@ -23,8 +20,6 @@ async function loadListing(propertyId) {
   );
   return rows[0] || null;
 }
-
-/* ------------------------------------------------------------------ reviews */
 
 const REVIEW_SELECT = `r.id, r.property_id AS propertyId, r.user_id AS userId, u.full_name AS authorName,
   r.rating, r.comment, r.created_at AS createdAt`;
@@ -42,7 +37,6 @@ async function listPropertyReviews(req, res, next) {
   }
 }
 
-// One review per user per property; posting again updates it.
 async function createPropertyReview(req, res, next) {
   try {
     const propertyId = req.body.propertyId ?? req.body.property_id;
@@ -77,8 +71,6 @@ async function createPropertyReview(req, res, next) {
     next(err);
   }
 }
-
-/* -------------------------------------------------------------------- tours */
 
 const TOUR_STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'];
 const TOUR_SELECT = `t.id, t.property_id AS propertyId, p.title AS propertyTitle,
@@ -138,7 +130,6 @@ async function myTours(req, res, next) {
   }
 }
 
-// Visit requests for my listings (owners / agents); admins see all.
 async function receivedTours(req, res, next) {
   try {
     const isAdmin = req.user.role === 'admin';
@@ -153,7 +144,6 @@ async function receivedTours(req, res, next) {
   }
 }
 
-// Owner/agent/admin can confirm, complete or cancel; the visitor can only cancel.
 async function updateTourStatus(req, res, next) {
   try {
     const status = String(req.body.status || '');
@@ -186,11 +176,6 @@ async function updateTourStatus(req, res, next) {
   }
 }
 
-/* ----------------------------------------------------------------- bookings */
-
-// No online payment gateway yet: amounts are calculated here and payment is
-// settled directly with the owner/agent, so paymentStatus stays "pending"
-// until an owner/admin updates it.
 const TOKEN_PERCENT = Number(process.env.BOOKING_TOKEN_PERCENT || 10);
 
 function quoteFor(listing, body) {
@@ -376,7 +361,6 @@ async function cancelBooking(req, res, next) {
   }
 }
 
-// Owner/agent/admin: mark payment received or booking completed.
 async function updateBooking(req, res, next) {
   try {
     const { rows } = await db.query('SELECT * FROM bookings WHERE id = ?', [Number(req.params.id) || 0]);
@@ -408,9 +392,6 @@ async function updateBooking(req, res, next) {
   }
 }
 
-/* --------------------------------------------------------------------- chat */
-
-// Thread rows are shaped for the viewer: agentName/agentAvatar are "the other person".
 function threadSelect() {
   return `t.id, t.property_id AS propertyId, p.title AS propertyTitle, t.buyer_id AS userId, t.owner_id AS agentId,
     other.full_name AS agentName, other.avatar_url AS agentAvatar,
@@ -500,7 +481,6 @@ async function sendMessage(req, res, next) {
       [ins.insertId]
     );
     const otherId = Number(thread.userId) === req.user.id ? thread.agentId : thread.userId;
-    // One unread "new message" notification per conversation is enough.
     const pending = await db.query(
       `SELECT id FROM notifications WHERE user_id = ? AND is_read = FALSE AND title = 'New message'
          AND message LIKE ? LIMIT 1`,

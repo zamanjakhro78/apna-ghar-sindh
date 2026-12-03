@@ -1,13 +1,3 @@
-/* ============================================================
-   Cinematic scroll-driven hero (homepage)
-   - Canvas frame renderer, locked to scroll position (no autoplay)
-   - Progressive frame loading (first frames → coarse pass → fill-in)
-   - Text scenes driven by the same smoothed progress value
-   - Vanilla JS, no dependencies. Cleans up on pagehide.
-   Enabled only when <html> has .hs-scrub (set in <head> unless
-   prefers-reduced-motion / data-saver) — otherwise the static poster
-   hero in the markup is what the visitor sees.
-   ============================================================ */
 (function () {
   'use strict';
 
@@ -18,7 +8,7 @@
   var canvas = root.querySelector('.hs__canvas');
   var ctx = canvas && canvas.getContext('2d', { alpha: false });
   if (!stage || !canvas || !ctx) {
-    document.documentElement.classList.remove('hs-scrub'); // fall back to static hero
+    document.documentElement.classList.remove('hs-scrub');
     return;
   }
 
@@ -26,7 +16,6 @@
   var cue = root.querySelector('.hs__cue');
   var bar = root.querySelector('.hs__progress b');
 
-  /* ---------- Frame set selection ---------- */
   var isMobile = window.matchMedia('(max-width: 768px)').matches;
   var set = isMobile ? 'mobile' : 'desktop';
   var base = root.getAttribute('data-' + set + '-path');
@@ -44,11 +33,10 @@
     return base + 'frame-' + n + '.' + ext;
   }
 
-  var frames = new Array(total); // Image objects, filled as they load
+  var frames = new Array(total);
   var failed = {};
   var loadedCount = 0;
 
-  /* Load order: first 12 frames, then every 6th (coarse journey), then the rest */
   function buildQueue() {
     var q = [];
     var seen = {};
@@ -87,7 +75,6 @@
       frames[i] = img;
       loadedCount++;
       inflight--;
-      // Redraw if this frame is the one on screen (or nearer than what we showed)
       if (i === currentIndex || drawnIndex < 0 || Math.abs(i - currentIndex) < Math.abs(drawnIndex - currentIndex)) {
         needsDraw = true;
         requestTick();
@@ -102,7 +89,6 @@
     img.src = src(i);
   }
 
-  /* ---------- Canvas sizing & cover drawing ---------- */
   var cw = 0;
   var ch = 0;
   var drawnIndex = -1;
@@ -113,7 +99,6 @@
     var dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.5);
     var w = Math.max(1, Math.round(rect.width * dpr));
     var h = Math.max(1, Math.round(rect.height * dpr));
-    // No visual gain beyond the source resolution — cap fill cost
     var maxW = isMobile ? 900 : 1600;
     if (w > maxW) {
       h = Math.round((h * maxW) / w);
@@ -146,7 +131,6 @@
     var iw = img.naturalWidth;
     var ih = img.naturalHeight;
     if (!iw || !ih) return;
-    // "cover": fill the stage, keep aspect ratio, centre-crop — never stretch
     var s = Math.max(cw / iw, ch / ih);
     var dw = iw * s;
     var dh = ih * s;
@@ -155,8 +139,6 @@
     needsDraw = false;
   }
 
-  /* ---------- Text scenes ---------- */
-  // [fadeInStart, fullyIn, fadeOutStart, fullyOut] in scroll progress (0..1)
   var WINDOWS = [
     [-1, 0, 0.15, 0.23],
     [0.27, 0.34, 0.45, 0.52],
@@ -202,7 +184,6 @@
     }
   }
 
-  /* ---------- Scroll → progress → render loop ---------- */
   var target = 0;
   var current = 0;
   var currentIndex = 0;
@@ -214,7 +195,6 @@
   function readTarget() {
     var rect = root.getBoundingClientRect();
     var range = root.offsetHeight - stage.offsetHeight;
-    // Stage pins at `top: var(--hs-nav)`, so progress is measured from that line
     var pinTop = parseFloat(getComputedStyle(stage).top) || 0;
     target = range > 0 ? Math.max(0, Math.min(1, (pinTop - rect.top) / range)) : 0;
   }
@@ -228,7 +208,6 @@
     if (destroyed) return;
     readTarget();
 
-    // Time-based easing → same feel at 60Hz / 120Hz. Small lag = cinematic glide.
     var dt = lastT ? Math.min(now - lastT, 64) : 16;
     lastT = now;
     var diff = target - current;
@@ -252,11 +231,10 @@
     if (current !== target || needsDraw) {
       rafId = requestAnimationFrame(tick);
     } else {
-      lastT = 0; // settled — sleep until next scroll/resize
+      lastT = 0;
     }
   }
 
-  // Hint the browser to decode the next few frames in scroll direction
   function warmDecode() {
     if (Math.abs(currentIndex - lastDecodeAt) < 4) return;
     lastDecodeAt = currentIndex;
@@ -281,10 +259,9 @@
     });
   }
 
-  /* ---------- Boot ---------- */
   resize();
   readTarget();
-  current = target; // restore position correctly after reload / anchor jump
+  current = target;
   currentIndex = Math.round(current * (total - 1));
   pump();
   requestTick();
@@ -298,7 +275,6 @@
     window.addEventListener('resize', onResize);
   }
 
-  /* ---------- Cleanup ---------- */
   function destroy() {
     if (destroyed) return;
     destroyed = true;
@@ -312,7 +288,6 @@
   }
   window.addEventListener('pagehide', destroy);
 
-  // Small hook for tests / debugging
   root.__hero = {
     get loaded() { return loadedCount; },
     get total() { return total; },

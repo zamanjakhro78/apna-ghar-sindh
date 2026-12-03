@@ -1,10 +1,3 @@
-// Exports the whole database (tables + data) to one .sql file, to move it to
-// the live server. Uses the same connection settings as the app (.env).
-//
-//   npm run db:export                -> database/exports/apnaghar-YYYY-MM-DD.sql
-//   npm run db:export -- out.sql     -> custom file name
-//
-// The file contains user emails and password hashes: keep it private.
 const fs = require('fs');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '..', '.env'), quiet: true });
@@ -28,7 +21,7 @@ async function main() {
   const out = fs.createWriteStream(file, { encoding: 'utf8' });
   const write = (s) => out.write(s + '\n');
   write('-- Apna Ghar Sindh database export');
-  write(`-- Created ${new Date().toISOString()} — ${tables.length} tables`);
+  write(`-- Created ${new Date().toISOString()}, ${tables.length} tables`);
   write('SET NAMES utf8mb4;');
   write('SET FOREIGN_KEY_CHECKS = 0;');
   write("SET SQL_MODE = 'NO_AUTO_VALUE_ON_ZERO';");

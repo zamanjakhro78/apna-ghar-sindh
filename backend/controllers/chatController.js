@@ -1,7 +1,6 @@
 const db = require('../config/db');
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
-// Tried in order when the main model is busy (503), rate-limited (429) or retired (404).
 const GEMINI_BACKUP_MODELS = (process.env.GEMINI_FALLBACK_MODELS || 'gemini-flash-lite-latest')
   .split(',')
   .map((m) => m.trim())
@@ -426,7 +425,6 @@ async function callGeminiModel(model, contents, systemPrompt) {
   const url = `${GEMINI_BASE}/models/${model}:generateContent`;
   const response = await fetch(url, {
     method: 'POST',
-    // Never leave the visitor waiting: fall back to the built-in assistant.
     signal: AbortSignal.timeout(Number(process.env.GEMINI_TIMEOUT_MS) || 25000),
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
     body: JSON.stringify({
@@ -445,8 +443,6 @@ async function callGeminiModel(model, contents, systemPrompt) {
   return data;
 }
 
-// Remembers which model answered last, so the next request starts there
-// instead of waiting on a busy model again.
 let geminiPreferred = null;
 
 async function callGemini(contents, systemPrompt = SYSTEM_PROMPT) {
@@ -481,7 +477,6 @@ function historyText(h) {
 
 const SINDHI_ONLY_LETTERS = /[ڪڳڻٽڏڊڍٺٿڀڄڃڇڌڙڦڱ۾۽]/;
 
-/** Sindhi (chosen or detected from Sindhi-only letters) is answered in Urdu. */
 function wantsUrduForSindhi(message, opts = {}) {
   return opts.lang === 'sd' || (!opts.lang && SINDHI_ONLY_LETTERS.test(String(message || '')));
 }
@@ -495,7 +490,6 @@ function withReplyLanguageNote(message, opts = {}) {
   return message;
 }
 
-// A price, rent or budget figure in any of the chat languages.
 const PRICE_MENTION =
   /(\d[\d.,]*\s*(lakh|lac|lacs|crore|cr|hazar|thousand|لاکھ|لاکه|لک|کروڑ|ڪروڙ|ہزار|هزار))|((lakh|lac|crore|لاکھ|کروڑ|ڪروڙ)\s*(rupees|روپے|روپیہ|رپيا))|(PKR\s*\d)|(\bRs\.?\s*\d)|(\d[\d,]*\s*(روپے|rupees))/i;
 
@@ -505,17 +499,14 @@ const SINDHI_TO_URDU_LETTERS = [
   ['ڃ', 'نج'], ['ڇ', 'چھ'], ['ڦ', 'پھ'], ['۾', 'میں'], ['۽', 'اور'],
 ];
 
-/** Turns leftover Sindhi spellings in an Urdu reply into Urdu letters ("مڪلي" -> "مکلی"). */
 function sindhiLettersToUrdu(text) {
   let out = String(text || '');
   SINDHI_TO_URDU_LETTERS.forEach(([a, b]) => {
     out = out.split(a).join(b);
   });
-  // Arabic yeh / heh at word ends -> Urdu forms.
   return out.replace(/ي/g, 'ی').replace(/ك/g, 'ک');
 }
 
-/** Removes stray Devanagari (Hindi script) words, keeping an English gloss if given: "फिट (fit)" -> "fit". */
 function stripDevanagari(text) {
   return String(text || '')
     .replace(/[\u0900-\u097F]+\s*\(([^)]+)\)/g, '$1')
@@ -558,7 +549,6 @@ async function runAssistant(message, history, user, opts = {}) {
         .join('')
         .trim();
       if (!text) throw new Error('Gemini returned an empty answer');
-      // Never let a price reach the visitor unless it came from the database.
       if (!toolsUsed && PRICE_MENTION.test(text)) {
         if (priceGuardUsed) throw new Error('Reply quoted prices without checking listings');
         priceGuardUsed = true;
@@ -805,9 +795,6 @@ function ordinalIndex(t) {
 
 const GREETING_START = /^(wa alaikum assalam|hi|hello|hey|good (morning|afternoon|evening))\b/i;
 
-// Built-in assistant (used when the AI service is unreachable), spoken in the
-// voice of a real Apna Ghar advisor: greets signed-in clients by name, answers
-// a greeting and a request in the same message, and suggests a next step.
 async function ruleBasedAnswer(message, history, user) {
   const out = await ruleBasedCore(message, history);
   let reply = String(out.reply || '');
@@ -817,18 +804,15 @@ async function ruleBasedAnswer(message, history, user) {
   const priorUser = (Array.isArray(history) ? history : []).filter((h) => h && h.role === 'user').length;
   const isFirstMessage = priorUser <= 1;
 
-  // Put the client's name into a greeting ("Hi Ali! ...").
   const g = reply.match(GREETING_START);
   if (first && g) {
     reply = `${g[0]} ${first}${reply.slice(g[0].length)}`;
   } else if (/\b(assalam\w*|salam|salaam|aoa)\b/i.test(raw)) {
-    // Salam together with a property request: answer the salam first.
     reply = `Wa alaikum assalam${first ? ` ${first}` : ''}! ${reply}`;
   } else if (first && isFirstMessage && !g) {
     reply = `${lang === 'ur' ? 'Ji' : 'Sure'} ${first}, ${reply.charAt(0).toLowerCase()}${reply.slice(1)}`;
   }
 
-  // Listings were shown: close like an agent would, with a next step.
   if (Array.isArray(out.cards) && out.cards.length && !/visit|inquiry|site/i.test(reply)) {
     reply +=
       lang === 'ur'
@@ -1169,9 +1153,6 @@ async function ruleBasedCore(message, history) {
   };
 }
 
-// ---------------------------------------------------------------------------
-// Saved conversations (signed-in users only; each user sees only their own).
-// ---------------------------------------------------------------------------
 const MAX_SAVED_CARDS = 5;
 
 function parseCards(text) {
@@ -1220,7 +1201,6 @@ async function sendMessage(req, res, next) {
       .trim()
       .slice(0, 500);
     if (!message) return res.status(400).json({ success: false, message: 'Message is required' });
-    // Optional: language picked in the chat window and whether the visitor used the mic.
     const opts = {
       lang: ['ur', 'en', 'sd'].includes(req.body.lang) ? req.body.lang : null,
       voice: req.body.voice === true,
@@ -1231,7 +1211,6 @@ async function sendMessage(req, res, next) {
     let history = Array.isArray(req.body.history) ? req.body.history : [];
 
     if (user) {
-      // Signed in: the conversation lives in the database, not in the browser.
       if (req.body.conversation_id) {
         conversation = await ownConversation(user.id, req.body.conversation_id);
         if (!conversation) {
@@ -1296,7 +1275,6 @@ async function sendMessage(req, res, next) {
   }
 }
 
-// GET /api/chat/conversations
 async function listConversations(req, res, next) {
   try {
     const { rows } = await db.query(
@@ -1325,7 +1303,6 @@ async function listConversations(req, res, next) {
   }
 }
 
-// GET /api/chat/conversations/:id
 async function getConversation(req, res, next) {
   try {
     const conv = await ownConversation(req.user.id, req.params.id);
@@ -1337,7 +1314,6 @@ async function getConversation(req, res, next) {
   }
 }
 
-// DELETE /api/chat/conversations/:id
 async function deleteConversation(req, res, next) {
   try {
     const conv = await ownConversation(req.user.id, req.params.id);
@@ -1349,7 +1325,6 @@ async function deleteConversation(req, res, next) {
   }
 }
 
-// DELETE /api/chat/conversations
 async function deleteAllConversations(req, res, next) {
   try {
     await db.query('DELETE FROM ai_conversations WHERE user_id = ?', [req.user.id]);

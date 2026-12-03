@@ -1,5 +1,3 @@
-// Small hand-drawn SVG charts + icons for the admin, agent and user dashboards.
-// No external library (the CSP only allows our own scripts).
 (function () {
   'use strict';
 
@@ -17,7 +15,6 @@
     return MONTHS[m - 1] || String(ym);
   };
 
-  // ---------- icons (stroke icons, 24x24) ----------
   const ICONS = {
     users: '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/>',
     agent: '<circle cx="12" cy="8" r="5"/><path d="M8.2 12.5L7 22l5-3 5 3-1.2-9.5"/>',
@@ -49,8 +46,6 @@
     return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.grid}</svg>`;
   }
 
-  // ---------- trend vs previous month ----------
-  // series: [{month,count}], returns {pct, dir, text}
   function trend(series) {
     const s = series || [];
     if (s.length < 2) return null;
@@ -70,8 +65,6 @@
     return `<span class="kpi-trend ${t.dir}">${arrow} ${esc(t.text)}</span>`;
   }
 
-  // ---------- KPI card ----------
-  // {icon, label, value, color, trend, spark:[numbers], href|goto, sub}
   function kpi(o) {
     const tag = o.goto ? 'button' : 'div';
     const attrs = o.goto ? ` type="button" data-goto="${esc(o.goto)}"` : '';
@@ -95,8 +88,6 @@
       <path d="${d} L${w} ${hgt} L0 ${hgt} Z" class="fill"/><path d="${d}" class="line"/></svg>`;
   }
 
-  // ---------- area / line chart ----------
-  // series: [{month,count}], opts: {money:bool, label:'listings'}
   let gradId = 0;
   function areaChart(series, opts) {
     const o = opts || {};
@@ -158,8 +149,6 @@
     return d;
   }
 
-  // ---------- donut ----------
-  // items: [{label, value}]
   function donut(items, opts) {
     const o = opts || {};
     const list = (items || []).map((d, i) => ({
@@ -197,7 +186,6 @@
         .join('')}</ul></div>`;
   }
 
-  // ---------- horizontal bars ----------
   function hbars(items) {
     const list = (items || []).map((d, i) => ({ ...d, value: Number(d.value || 0), color: d.color || PALETTE[i % PALETTE.length] }));
     const max = Math.max(1, ...list.map((d) => d.value));
@@ -211,7 +199,6 @@
       .join('')}</div>`;
   }
 
-  // ---------- progress meter ----------
   function meter(label, used, total, opts) {
     const o = opts || {};
     const unlimited = total === null || total === undefined || Number(total) < 0;
@@ -222,14 +209,12 @@
       <div class="meter-track"><span style="width:${pct}%"></span></div></div>`;
   }
 
-  // ---------- empty state ----------
   function emptyState(ic, title, text, action) {
     return `<div class="empty-state"><span class="empty-icon">${icon(ic || 'inbox', 26)}</span>
       <strong>${esc(title)}</strong>${text ? `<p>${esc(text)}</p>` : ''}
       ${action ? `<a class="btn btn-gold btn-sm" href="${esc(action.href)}">${esc(action.label)}</a>` : ''}</div>`;
   }
 
-  // ---------- skeleton ----------
   function skeleton(kind) {
     if (kind === 'dashboard')
       return `<div class="skel-wrap"><div class="skel skel-hero"></div>
@@ -238,7 +223,6 @@
     return `<div class="skel-wrap">${'<div class="skel skel-row"></div>'.repeat(6)}</div>`;
   }
 
-  // ---------- relative time ----------
   function timeAgo(when) {
     if (!when) return '';
     const d = new Date(String(when).replace(' ', 'T'));
@@ -255,7 +239,6 @@
     return hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
   }
 
-  // ---------- hover tooltip (one for the whole page) ----------
   let tip;
   document.addEventListener('mouseover', function (e) {
     const t = e.target.closest && e.target.closest('[data-tip]');

@@ -1,8 +1,3 @@
-// Routes for the mobile app features (also usable by the website later).
-//   /api/reviews   property reviews
-//   /api/tours     visit requests
-//   /api/bookings  rent / buy bookings
-//   /api/messages  user <-> owner/agent chat   (/api/chat is the AI chatbot)
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { protect } = require('../middleware/auth');

@@ -1,6 +1,3 @@
-/* Runs in <head> (external file so it works under Helmet's default CSP).
-   Enables the scroll-scrub hero unless the visitor prefers reduced motion or
-   has data-saver on — otherwise the static poster hero stays. */
 (function () {
   try {
     var c = navigator.connection || {};

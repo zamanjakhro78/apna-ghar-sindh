@@ -1,5 +1,3 @@
-// Admin announcements: one message sent as an in-app notification to everyone,
-// all agents or all users. Each send is kept in the `announcements` table.
 const db = require('../config/db');
 
 const AUDIENCES = {
@@ -54,7 +52,6 @@ async function sendAnnouncement(req, res, next) {
       'INSERT INTO announcements (title, message, audience, recipients, created_by) VALUES (?, ?, ?, ?, ?)',
       [title, message, audience, users.rows.length, req.user.id]
     );
-    // One multi-row insert instead of one query per person
     const values = users.rows.map(() => `(?, 'announcement', ?, ?)`).join(',');
     const params = users.rows.flatMap((u) => [u.id, title, message]);
     await db.query(`INSERT INTO notifications (user_id, type, title, message) VALUES ${values}`, params);
@@ -69,7 +66,6 @@ async function sendAnnouncement(req, res, next) {
   }
 }
 
-// Removes it from the history and from everyone's notification list.
 async function deleteAnnouncement(req, res, next) {
   try {
     const { rows } = await db.query('SELECT * FROM announcements WHERE id = ?', [req.params.id]);

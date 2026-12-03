@@ -48,7 +48,6 @@
       const views = props.reduce((s, p) => s + Number(p.views || 0), 0);
       const newLeads = leads.filter((l) => l.status === 'new').length;
 
-      // Leads per month, last 6 months
       const months = [];
       const now = new Date();
       for (let i = 5; i >= 0; i--) {
@@ -86,7 +85,7 @@
         verificationBanner() +
         `<div class="welcome">
           <div><div class="date">${escapeHtml(new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }))}</div>
-            <h2>${C.greeting()}, ${escapeHtml(String(me.full_name || 'Agent').split(' ')[0])} 👋</h2>
+            <h2>${C.greeting()}, ${escapeHtml(String(me.full_name || 'Agent').split(' ')[0])}</h2>
             <p>${newLeads ? `You have <b style="color:#e0b46a">${newLeads} new lead${newLeads > 1 ? 's' : ''}</b> waiting for a reply.` : 'Here is how your listings are doing.'}</p></div>
           <div class="welcome-actions">
             <a href="add-property.html" class="primary">${C.icon('plus', 15)} Add Listing</a>
@@ -783,7 +782,7 @@
     if (!requireLogin(['agent', 'admin'])) return;
     const user = getCurrentUser();
     document.getElementById('panelSub').textContent =
-      `Hi ${(user.full_name || '').split(' ')[0]} — here are your listings, leads, bookings and messages.`;
+      `Hi ${(user.full_name || '').split(' ')[0]}, here are your listings, leads, bookings and messages.`;
     initTabs((key) => {
       if (key !== 'messages') AppFeatures.stopPolling();
       if (LOADERS[key]) LOADERS[key]();

@@ -975,9 +975,6 @@ textarea.control {
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Larger top navbar (taller bar, bigger logo, links and buttons).
-   --------------------------------------------------------------------------- */
 .navbar > div > .h-16 {
   height: 5rem;
 }
@@ -1023,7 +1020,6 @@ textarea.control {
   font-size: 1rem;
   padding: 0.8rem 0.5rem;
 }
-/* Medium screens: keep all links on one line. */
 @media (min-width: 768px) and (max-width: 1100px) {
   .navbar .nav-link {
     font-size: 0.9rem;

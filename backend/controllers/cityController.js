@@ -43,7 +43,7 @@ function parseCity(req, { partial }) {
   else if (req.body.image_url !== undefined) {
     const u = v.str(req.body.image_url, 'Image URL', { max: 255 });
     if (u && !/^https:\/\//i.test(u) && !u.startsWith('/uploads/') && !u.startsWith('assets/')) {
-      throw v.httpError('Image URL must start with https:// — or upload an image file instead.');
+      throw v.httpError('Image URL must start with https://, or upload an image file instead.');
     }
     out.image_url = u;
   }

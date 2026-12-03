@@ -17,8 +17,6 @@ function hashOtp(email, otp) {
     .digest('hex');
 }
 
-// Only these user fields are ever sent back to the browser/app after login.
-// (Never the password hash or email-verification tokens.)
 function publicUser(u) {
   return {
     id: u.id,
@@ -384,9 +382,6 @@ async function changePassword(req, res, next) {
   }
 }
 
-// ---- Forgot password (email OTP) ----
-// Step 1: POST /api/auth/forgot-password { email }
-// Always answers the same way, so nobody can use it to find out which emails have accounts.
 async function forgotPassword(req, res, next) {
   try {
     const email = String(req.body.email || '')
@@ -448,7 +443,6 @@ async function forgotPassword(req, res, next) {
   }
 }
 
-// Step 2: POST /api/auth/reset-password { email, otp, new_password }
 async function resetPassword(req, res, next) {
   try {
     const email = String(req.body.email || '')

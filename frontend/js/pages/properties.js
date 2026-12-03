@@ -294,7 +294,7 @@
         beds: state.beds || null,
         baths: state.baths || null,
       });
-      showToast('Search saved — find it in your dashboard');
+      showToast('Search saved. Find it in your dashboard');
     } catch (err) {
       showToast(err.message, true);
     }
