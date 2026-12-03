@@ -1,0 +1,296 @@
+/* ============================================================
+   Cinematic scroll-driven hero  (homepage only)
+   Palette: charcoal #252525 · dark #1A1A1A · bronze #B7791F · white #FAF9F8 · grey #4A5568
+   Default (no JS / reduced motion / data-saver) = static poster hero.
+   html.hs-scrub (set by an inline <head> script) enables the pinned scroll track.
+   ============================================================ */
+
+.hs {
+  --hs-nav: 65px; /* navbar: 64px bar + 1px border */
+  position: relative;
+  background: #1a1a1a;
+  color: #faf9f8;
+}
+
+.hs__stage {
+  position: relative;
+  height: calc(100vh - var(--hs-nav));
+  height: calc(100svh - var(--hs-nav));
+  min-height: 520px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+/* ---- Scrub mode: tall track + sticky stage ---- */
+html.hs-scrub .hs {
+  height: 620vh;
+}
+html.hs-scrub .hs__stage {
+  position: sticky;
+  top: var(--hs-nav);
+  min-height: 0;
+}
+@media (max-width: 768px) {
+  html.hs-scrub .hs {
+    height: 420vh; /* shorter scroll on phones */
+  }
+}
+
+/* ---- Media layers ---- */
+.hs__poster,
+.hs__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.hs__canvas {
+  display: block;
+}
+@media (max-width: 768px) {
+  .hs__poster {
+    object-position: 46% 50%;
+  }
+}
+
+/* Legibility gradients (subtle, brand charcoal) */
+.hs__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(26, 26, 26, 0.78) 0%, rgba(26, 26, 26, 0.42) 42%, rgba(26, 26, 26, 0) 72%),
+    linear-gradient(to top, rgba(26, 26, 26, 0.66) 0%, rgba(26, 26, 26, 0) 38%),
+    linear-gradient(to bottom, rgba(26, 26, 26, 0.35) 0%, rgba(26, 26, 26, 0) 22%);
+}
+@media (max-width: 768px) {
+  .hs__shade {
+    background:
+      linear-gradient(to top, rgba(26, 26, 26, 0.92) 0%, rgba(26, 26, 26, 0.7) 38%, rgba(26, 26, 26, 0) 72%),
+      linear-gradient(to bottom, rgba(26, 26, 26, 0.35) 0%, rgba(26, 26, 26, 0) 20%);
+  }
+}
+
+/* ---- Text scenes ---- */
+.hs__scenes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(1.25rem, 6vw, 6rem);
+}
+.hs__scene {
+  position: absolute;
+  left: clamp(1.25rem, 6vw, 6rem);
+  right: clamp(1.25rem, 6vw, 6rem);
+  max-width: 40rem;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity, transform;
+}
+.hs__scene.is-on {
+  visibility: visible;
+}
+
+.hs__label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.4rem;
+  color: #e2b469; /* lighter bronze tint for contrast over bright frames */
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.7);
+}
+.hs__label::before {
+  content: '';
+  width: 34px;
+  height: 2px;
+  background: #b7791f;
+  flex: none;
+}
+
+.hs__title {
+  font-weight: 300;
+  font-size: clamp(2.1rem, 5.6vw, 4.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #faf9f8;
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+}
+.hs__title strong {
+  font-weight: 700;
+}
+.hs__sub {
+  margin-top: 1.3rem;
+  max-width: 30rem;
+  font-size: clamp(0.95rem, 1.5vw, 1.12rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: #e4e0d9;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45);
+}
+.hs__rule {
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin-top: 1.6rem;
+  background: linear-gradient(to right, #b7791f, rgba(183, 121, 31, 0));
+}
+
+.hs__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 2rem;
+  padding: 0.95rem 1.7rem;
+  min-height: 48px;
+  background: #b7791f;
+  color: #fff;
+  border: 1px solid #b7791f;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.hs__cta svg {
+  transition: transform 0.25s ease;
+}
+.hs__cta:hover {
+  background: #9c6518;
+  border-color: #9c6518;
+}
+.hs__cta:hover svg {
+  transform: translateX(4px);
+}
+.hs__cta:focus-visible {
+  outline: 2px solid #faf9f8;
+  outline-offset: 3px;
+}
+
+/* Mobile: anchor copy to the lower third, image stays visible above */
+@media (max-width: 768px) {
+  .hs__scenes {
+    align-items: flex-end;
+    padding-bottom: 4.5rem;
+  }
+  .hs__scene {
+    max-width: none;
+    bottom: 4.5rem;
+  }
+  .hs__label {
+    margin-bottom: 0.9rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+  }
+  .hs__title {
+    font-size: clamp(1.85rem, 8.4vw, 2.6rem);
+  }
+  .hs__sub {
+    margin-top: 0.9rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .hs__rule {
+    display: none;
+  }
+  .hs__cta {
+    margin-top: 1.4rem;
+  }
+}
+
+/* ---- Scroll cue + progress ---- */
+.hs__cue {
+  position: absolute;
+  left: clamp(1.25rem, 6vw, 6rem);
+  bottom: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #d4d0ca;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.hs__cue i {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 38px;
+  background: rgba(250, 249, 248, 0.25);
+  overflow: hidden;
+}
+.hs__cue i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -50%;
+  width: 1px;
+  height: 50%;
+  background: #b7791f;
+  animation: hs-cue 1.8s ease-in-out infinite;
+}
+@keyframes hs-cue {
+  to {
+    top: 100%;
+  }
+}
+@media (max-width: 768px) {
+  .hs__cue {
+    bottom: 1.1rem;
+  }
+}
+
+.hs__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: rgba(250, 249, 248, 0.12);
+  pointer-events: none;
+}
+.hs__progress b {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #b7791f;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ---- Static fallback (no JS, reduced motion, data-saver): poster + scene 1 + CTA ---- */
+html:not(.hs-scrub) .hs__scene--2,
+html:not(.hs-scrub) .hs__scene--3,
+html:not(.hs-scrub) .hs__scene--4,
+html:not(.hs-scrub) .hs__cue,
+html:not(.hs-scrub) .hs__progress,
+html:not(.hs-scrub) .hs__canvas {
+  display: none;
+}
+html:not(.hs-scrub) .hs__scene--1 {
+  opacity: 1;
+  visibility: visible;
+}
+.hs__fallback-cta {
+  display: none;
+}
+html:not(.hs-scrub) .hs__fallback-cta {
+  display: inline-flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs__cue i::after {
+    animation: none;
+  }
+}

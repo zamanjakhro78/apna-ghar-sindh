@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#252525" />
+  <meta name="description" content="Apna Ghar — houses, plots, apartments and commercial property across Thatta, Makli and Gharo, Sindh." />
+  <title>Properties — APNA GHAR</title>
+  <link rel="icon" href="assets/images/brand/favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+</head>
+<body>
+
+    <nav class="navbar sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+
+          <a href="index.html" class="flex items-center flex-shrink-0" aria-label="Apna Ghar Real Estate — Home">
+            <img src="assets/images/brand/logo-white-h.png" alt="Apna Ghar Real Estate" class="nav-logo-img" />
+          </a>
+
+          <div class="hidden md:flex items-center gap-1">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="properties.html" class="nav-link is-active">Properties</a>
+            <a href="cities.html" class="nav-link">Cities</a>
+            <a href="agents.html" class="nav-link">Agents</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+          </div>
+
+          <div class="hidden md:flex items-center gap-2" id="navAuth"></div>
+
+          <div class="md:hidden flex items-center gap-3">
+            <a href="dashboard.html" class="nav-icon-btn" aria-label="My account">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </a>
+            <button type="button" class="nav-icon-btn" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" id="iconMenu">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" id="iconClose" style="display:none;">
+                <path d="M6 6l12 12M6 18L18 6"/>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="mobile-menu md:hidden" id="mobileMenu" style="display:none;">
+        <div class="px-4 py-3 flex flex-col gap-1">
+            <a href="index.html" class="mobile-link">Home</a>
+            <a href="properties.html" class="mobile-link is-active">Properties</a>
+            <a href="cities.html" class="mobile-link">Cities</a>
+            <a href="agents.html" class="mobile-link">Agents</a>
+            <a href="about.html" class="mobile-link">About Us</a>
+            <a href="contact.html" class="mobile-link">Contact</a>
+          <div class="flex flex-col gap-2 pt-3" id="mobileAuth"></div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <div style="background:#FAFAF8;min-height:100vh;">
+
+      <div class="page-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+          <h1 style="font-size:1.6rem;">Properties</h1>
+          <p style="margin-top:.25rem;">Find the right property for your needs across Thatta, Makli and Gharo.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <div class="flex gap-3 mb-5 filter-sheet-toggle">
+          <button type="button" class="btn btn-outline btn-sm" id="mobileFilterToggle" style="flex-shrink:0;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+            Filters<span id="filterDot" style="color:#B7791F;"></span>
+          </button>
+          <select class="form-select sort-select" style="flex:1;padding:.45rem .7rem;">
+            <option value="newest">Sort: Newest</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="mb-5 lg:hidden" id="mobileFilterPanel" style="display:none;">
+          <div class="panel" style="padding:1.1rem;">
+        <h3 style="font-weight:700;font-size:.9rem;color:#1A1A1A;margin-bottom:1rem;">Filters</h3>
+        <div class="flex flex-col gap-4">
+
+          <div>
+            <label class="form-label">PURPOSE</label>
+            <div class="flex gap-2">
+              <button type="button" class="purpose-btn is-active" data-purpose=""
+                      style="flex:1;font-size:.8rem;font-weight:600;padding:.45rem;border-radius:4px;background:#252525;color:#FAFAF8;">All</button>
+              <button type="button" class="purpose-btn" data-purpose="sale"
+                      style="flex:1;font-size:.8rem;font-weight:600;padding:.45rem;border-radius:4px;background:#F4F3F0;color:#4A5568;">Sale</button>
+              <button type="button" class="purpose-btn" data-purpose="rent"
+                      style="flex:1;font-size:.8rem;font-weight:600;padding:.45rem;border-radius:4px;background:#F4F3F0;color:#4A5568;">Rent</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="fCity">CITY</label>
+            <select class="form-select" id="fCity"><option value="">All Cities</option></select>
+          </div>
+
+          <div>
+            <label class="form-label" for="fType">PROPERTY TYPE</label>
+            <select class="form-select" id="fType">
+              <option value="">All Types</option>
+              <option value="house">House</option>
+              <option value="apartment">Apartment</option>
+              <option value="plot">Plot</option>
+              <option value="commercial">Commercial</option>
+              <option value="farmhouse">Farmhouse</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label" for="fPrice">PRICE RANGE</label>
+            <select class="form-select" id="fPrice">
+              <option value="">Any Price</option>
+              <option value="0-3000000">Under 30 Lac</option>
+              <option value="3000000-6000000">30 – 60 Lac</option>
+              <option value="6000000-10000000">60 Lac – 1 Crore</option>
+              <option value="10000000-20000000">1 – 2 Crore</option>
+              <option value="20000000-">2 Crore+</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="form-label" for="fBeds">MIN BEDS</label>
+              <select class="form-select" id="fBeds">
+                <option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="fBaths">MIN BATHS</label>
+              <select class="form-select" id="fBaths">
+                <option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="fQuery">KEYWORD</label>
+            <input type="search" class="form-input" id="fQuery" placeholder="e.g. bypass, bazaar" />
+          </div>
+
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-gold btn-sm" style="flex:1;" id="applyFilters">Apply</button>
+            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" id="clearFilters">Clear</button>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" id="saveSearchBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+            Save this search
+          </button>
+        </div>
+      </div>
+        </div>
+
+        <div class="flex gap-6">
+          <aside class="hidden lg:block w-64 flex-shrink-0">
+            <div class="panel" style="padding:1.1rem;">
+        <h3 style="font-weight:700;font-size:.9rem;color:#1A1A1A;margin-bottom:1rem;">Filters</h3>
+        <div class="flex flex-col gap-4">
+
+          <div>
+            <label class="form-label">PURPOSE</label>
+            <div class="flex gap-2">
+              <button type="button" class="purpose-btn is-active" data-purpose=""
+                      style="flex:1;font-size:.8rem;font-weight:600;padding:.45rem;border-radius:4px;background:#252525;color:#FAFAF8;">All</button>
+              <button type="button" class="purpose-btn" data-purpose="sale"
+                      style="flex:1;font-size:.8rem;font-weight:600;padding:.45rem;border-radius:4px;background:#F4F3F0;color:#4A5568;">Sale</button>
+              <button type="button" class="purpose-btn" data-purpose="rent"
+                      style="flex:1;font-size:.8rem;font-weight:600;padding:.45rem;border-radius:4px;background:#F4F3F0;color:#4A5568;">Rent</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="d_fCity">CITY</label>
+            <select class="form-select" id="d_fCity"><option value="">All Cities</option></select>
+          </div>
+
+          <div>
+            <label class="form-label" for="d_fType">PROPERTY TYPE</label>
+            <select class="form-select" id="d_fType">
+              <option value="">All Types</option>
+              <option value="house">House</option>
+              <option value="apartment">Apartment</option>
+              <option value="plot">Plot</option>
+              <option value="commercial">Commercial</option>
+              <option value="farmhouse">Farmhouse</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label" for="d_fPrice">PRICE RANGE</label>
+            <select class="form-select" id="d_fPrice">
+              <option value="">Any Price</option>
+              <option value="0-3000000">Under 30 Lac</option>
+              <option value="3000000-6000000">30 – 60 Lac</option>
+              <option value="6000000-10000000">60 Lac – 1 Crore</option>
+              <option value="10000000-20000000">1 – 2 Crore</option>
+              <option value="20000000-">2 Crore+</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="form-label" for="d_fBeds">MIN BEDS</label>
+              <select class="form-select" id="d_fBeds">
+                <option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="d_fBaths">MIN BATHS</label>
+              <select class="form-select" id="d_fBaths">
+                <option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="form-label" for="d_fQuery">KEYWORD</label>
+            <input type="search" class="form-input" id="d_fQuery" placeholder="e.g. bypass, bazaar" />
+          </div>
+
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-gold btn-sm" style="flex:1;" id="d_applyFilters">Apply</button>
+            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" id="d_clearFilters">Clear</button>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" id="d_saveSearchBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+            Save this search
+          </button>
+        </div>
+      </div>
+          </aside>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between mb-4">
+              <p style="font-size:.86rem;color:#6B7280;">
+                <span style="font-weight:700;color:#1A1A1A;" id="resultCount">–</span> properties found
+              </p>
+              <div class="hidden lg:block">
+                <select class="form-select sort-select" style="padding:.4rem .7rem;width:auto;">
+                  <option value="newest">Sort: Newest</option>
+                  <option value="price_asc">Price: Low to High</option>
+                  <option value="price_desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="card-grid" id="propertyGrid"></div>
+
+            <div class="empty-state" id="emptyState" style="display:none;">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#D0CEC9" stroke-width="1.5" style="margin:0 auto 1rem;"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <h3>No properties found</h3>
+              <p>Try adjusting your filters or search a different area.</p>
+            </div>
+
+            <div class="pager" id="pager"></div>
+          </div>
+        </div>
+
+      </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+          <div class="lg:col-span-1">
+            <a href="index.html" class="flex items-center mb-4" aria-label="Apna Ghar Real Estate — Home">
+              <img src="assets/images/brand/logo-white-h.png" alt="Apna Ghar Real Estate" class="footer-logo-img" />
+            </a>
+            <p class="footer-about">
+              Your trusted platform for discovering properties in Thatta and surrounding areas of Sindh, Pakistan.
+            </p>
+            <div class="flex gap-3 mt-5">
+              <a href="#" class="footer-social flex items-center justify-center transition-colors" aria-label="Facebook">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C4C0B8" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              </a>
+              <a href="#" class="footer-social flex items-center justify-center transition-colors" aria-label="Instagram">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C4C0B8" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#C4C0B8" stroke="none"/></svg>
+              </a>
+              <a href="#" class="footer-social flex items-center justify-center transition-colors" aria-label="Twitter">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C4C0B8" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+              </a>
+              <a href="#" class="footer-social flex items-center justify-center transition-colors" aria-label="WhatsApp">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C4C0B8" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">EXPLORE</h4>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="properties.html" class="footer-link transition-colors">Properties</a></li>
+              <li><a href="cities.html" class="footer-link transition-colors">Cities &amp; Areas</a></li>
+              <li><a href="agents.html" class="footer-link transition-colors">Property Agents</a></li>
+              <li><a href="add-property.html" class="footer-link transition-colors">Add Property</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">COMPANY</h4>
+            <ul class="flex flex-col gap-2.5">
+              <li><a href="about.html" class="footer-link transition-colors">About Us</a></li>
+              <li><a href="contact.html" class="footer-link transition-colors">Contact</a></li>
+              <li><a href="dashboard.html" class="footer-link transition-colors">My Dashboard</a></li>
+              <li><a href="agent-panel.html" class="footer-link transition-colors">Agent Panel</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-heading">CONTACT US</h4>
+            <ul class="flex flex-col gap-3">
+              <li class="footer-contact-item" style="align-items:flex-start;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2" style="margin-top:2px;flex-shrink:0;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                Thatta, Sindh, Pakistan
+              </li>
+              <li class="footer-contact-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2" style="flex-shrink:0;"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.81 19.79 19.79 0 01.12 2.18 2 2 0 012.11 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.45-.45a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+                +92 321 3064640
+              </li>
+              <li class="footer-contact-item">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2" style="flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                info@apnaghar.pk
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p>&copy; 2026 APNA GHAR. All rights reserved.</p>
+          <p>Thatta &middot; Makli &middot; Gharo &middot; Sindh, Pakistan</p>
+        </div>
+      </div>
+    </footer>
+
+  <script src="js/core/api.js"></script>
+  <script src="js/core/main.js"></script>
+  <script src="js/pages/properties.js"></script>
+  <script src="js/components/chatbot.js"></script>
+</body>
+</html>

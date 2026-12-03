@@ -1,0 +1,127 @@
+--- a/frontend/index.html	2026-11-30 14:27:29.662984693 +0500
++++ b/frontend/index.html	2026-11-30 14:27:29.668082784 +0500
+@@ -10,6 +10,8 @@
+   <link rel="stylesheet" href="css/style.css" />
+   <link rel="stylesheet" href="css/components.css" />
+   <link rel="stylesheet" href="css/chatbot.css" />
++  <link rel="stylesheet" href="css/hero-scroll.css" />
++  <script src="js/components/hero-scroll-init.js"></script>
+ </head>
+ <body>
+ 
+@@ -67,70 +69,45 @@
+     <main>
+       <div style="background:#FAFAF8;">
+ 
+-      <section class="relative overflow-hidden" style="min-height:520px;">
+-        <img src="assets/images/pages/hero-page.jpg" alt="Property in Thatta"
+-             class="absolute inset-0 w-full h-full object-cover" />
+-        <div class="absolute inset-0" style="background:linear-gradient(to right, rgba(26,26,26,.9) 0%, rgba(26,26,26,.6) 60%, rgba(26,26,26,.35) 100%);"></div>
+-
+-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-28">
+-          <div class="max-w-xl">
+-            <div class="flex items-center gap-2 mb-5">
+-              <span style="width:28px;height:2px;background:#B7791F;display:inline-block;"></span>
+-              <span style="color:#B7791F;font-size:.72rem;font-weight:700;letter-spacing:.12em;">THATTA &middot; MAKLI &middot; GHARO</span>
+-            </div>
+-            <h1 style="color:#FAFAF8;font-weight:800;font-size:clamp(1.75rem, 6vw, 3rem);line-height:1.15;margin-bottom:1rem;">
+-              Find Your Perfect Place in Thatta
+-            </h1>
+-            <p style="color:#D4D0CA;font-size:.95rem;line-height:1.7;margin-bottom:1.75rem;">
+-              Discover houses, plots, apartments and commercial properties across Thatta, Makli and nearby areas.
+-            </p>
+-
+-            <form id="heroSearch" style="background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.2);">
+-              <div style="border-bottom:1px solid #E8E5DF;display:flex;">
+-                <button type="button" class="purpose-tab is-active" data-purpose="sale"
+-                        style="flex:1;padding:.8rem 1rem;font-size:.85rem;font-weight:600;border-bottom:2px solid #B7791F;color:#B7791F;">Buy</button>
+-                <button type="button" class="purpose-tab" data-purpose="rent"
+-                        style="flex:1;padding:.8rem 1rem;font-size:.85rem;font-weight:600;border-bottom:2px solid transparent;color:#6B7280;">Rent</button>
+-              </div>
+-              <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+-                <select class="form-select" id="heroType">
+-                  <option value="">Property Type</option>
+-                  <option value="house">House</option>
+-                  <option value="apartment">Apartment</option>
+-                  <option value="plot">Plot</option>
+-                  <option value="commercial">Commercial</option>
+-                  <option value="farmhouse">Farmhouse</option>
+-                </select>
+-                <select class="form-select" id="heroCity"><option value="">City / Area</option></select>
+-                <select class="form-select" id="heroPrice">
+-                  <option value="">Price Range</option>
+-                  <option value="0-3000000">Under 30 Lac</option>
+-                  <option value="3000000-6000000">30 – 60 Lac</option>
+-                  <option value="6000000-10000000">60 Lac – 1 Crore</option>
+-                  <option value="10000000-20000000">1 – 2 Crore</option>
+-                  <option value="20000000-">2 Crore+</option>
+-                </select>
+-              </div>
+-              <div class="px-4 pb-4">
+-                <button type="submit" class="btn btn-gold btn-block" style="font-weight:700;">
+-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+-                  Search Properties
+-                </button>
+-              </div>
+-            </form>
+-
+-            <div class="flex items-center gap-4 mt-5 flex-wrap">
+-              <span class="flex items-center gap-1.5" style="color:#C4C0B8;font-size:.76rem;">
+-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Admin-verified listings
+-              </span>
+-              <span class="flex items-center gap-1.5" style="color:#C4C0B8;font-size:.76rem;">
+-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Local properties
+-              </span>
+-              <span class="flex items-center gap-1.5" style="color:#C4C0B8;font-size:.76rem;">
+-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg> Direct WhatsApp contact
+-              </span>
++      <section class="hs" data-hero-scroll aria-label="Apna Ghar Sindh introduction"
++               data-desktop-path="assets/hero-frames/desktop/" data-desktop-count="279"
++               data-mobile-path="assets/hero-frames/mobile/" data-mobile-count="140"
++               data-ext="webp" data-pad="4">
++        <div class="hs__stage">
++          <picture>
++            <source media="(max-width: 768px)" srcset="assets/hero-frames/mobile/frame-0001.webp" />
++            <img class="hs__poster" src="assets/hero-frames/desktop/frame-0001.webp" alt="Luxury villa in Sindh" fetchpriority="high" decoding="async" />
++          </picture>
++          <canvas class="hs__canvas" aria-hidden="true"></canvas>
++          <div class="hs__shade"></div>
++
++          <div class="hs__scenes">
++            <div class="hs__scene hs__scene--1">
++              <p class="hs__label">APNA GHAR SINDH | REAL ESTATE</p>
++              <h1 class="hs__title">Find a Place. <strong>Call It Home.</strong></h1>
++              <p class="hs__sub">Discover premium properties across Thatta, Makli and Gharo.</p>
++              <span class="hs__rule"></span>
++              <a href="properties.html" class="hs__cta hs__fallback-cta">Explore Properties <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
++            </div>
++            <div class="hs__scene hs__scene--2">
++              <h2 class="hs__title">Your Next Chapter <strong>Starts Here.</strong></h2>
++              <p class="hs__sub">Explore carefully selected homes, residential plots and investment opportunities.</p>
++              <span class="hs__rule"></span>
++            </div>
++            <div class="hs__scene hs__scene--3">
++              <h2 class="hs__title">Real Properties. <strong>Real Opportunities.</strong></h2>
++              <p class="hs__sub">Find the right property with a more transparent and convenient experience.</p>
++              <span class="hs__rule"></span>
++            </div>
++            <div class="hs__scene hs__scene--4">
++              <h2 class="hs__title">Your Dream Home Is <strong>Closer Than You Think.</strong></h2>
++              <p class="hs__sub">Explore properties and find the place that feels like home.</p>
++              <a href="properties.html" class="hs__cta">Explore Properties <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+             </div>
+           </div>
++
++          <div class="hs__cue" aria-hidden="true"><i></i><span>Scroll</span></div>
++          <div class="hs__progress" aria-hidden="true"><b></b></div>
+         </div>
+       </section>
+ 
+@@ -379,6 +356,7 @@
+   <script src="js/core/api.js"></script>
+   <script src="js/core/main.js"></script>
+   <script src="js/pages/home.js"></script>
++  <script src="js/components/hero-scroll.js"></script>
+   <script src="js/components/chatbot.js"></script>
+ </body>
+ </html>

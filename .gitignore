@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Payment receipts (private, per-installation)
+backend/private_uploads/
+
+# Database exports contain user emails and password hashes
+backend/database/exports/
+
+# Website photos in backend/uploads ARE committed on purpose, so a fresh
+# server starts with the same listing photos.
+
+*.log
+.DS_Store
+Thumbs.db

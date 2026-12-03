@@ -1,0 +1,1062 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap');
+#apna-ai-root,
+#apna-ai-root * {
+  box-sizing: border-box;
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+
+#apna-ai-root {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 99999;
+}
+
+.apna-ai-launcher {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.25),
+    0 0 0 4px rgba(183, 121, 31, 0.18);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: visible;
+  animation: apna-ai-float 3.2s ease-in-out infinite;
+}
+
+.apna-ai-launcher img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  transform-origin: 70% 65%;
+  animation: apna-ai-wave 3.6s ease-in-out infinite;
+}
+
+.apna-ai-launcher::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #b7791f;
+  opacity: 0.55;
+  animation: apna-ai-pulse-ring 2.4s ease-out infinite;
+}
+
+.apna-ai-status-dot {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  background: #22c55e;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  animation: apna-ai-dot-pulse 2s infinite;
+}
+
+.apna-ai-bubble-hint {
+  position: absolute;
+  bottom: 14px;
+  right: 88px;
+  background: #252525;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 14px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  animation: apna-ai-hint-pop 6s ease-in-out infinite;
+}
+
+.apna-ai-bubble-hint::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 0 6px 6px;
+  border-style: solid;
+  border-color: transparent transparent transparent #252525;
+}
+
+#apna-ai-root.apna-ai-open .apna-ai-bubble-hint {
+  display: none;
+}
+
+@keyframes apna-ai-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes apna-ai-wave {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+  60% {
+    transform: rotate(-9deg);
+  }
+  65% {
+    transform: rotate(7deg);
+  }
+  70% {
+    transform: rotate(-9deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+  80% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes apna-ai-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes apna-ai-dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes apna-ai-hint-pop {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  14%,
+  28% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  36%,
+  100% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+}
+
+.apna-ai-window {
+  position: absolute;
+  right: 0;
+  bottom: 92px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  height: 520px;
+  max-height: calc(100vh - 140px);
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+#apna-ai-root.apna-ai-open .apna-ai-window {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.apna-ai-header {
+  background: linear-gradient(135deg, #252525, #1a1a1a);
+  color: #fff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.apna-ai-header img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+  padding: 3px;
+}
+
+.apna-ai-header-info {
+  flex: 1;
+  line-height: 1.25;
+}
+.apna-ai-header-info .apna-ai-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+.apna-ai-header-info .apna-ai-status {
+  font-size: 11.5px;
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.apna-ai-header-info .apna-ai-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  display: inline-block;
+}
+
+.apna-ai-close {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.apna-ai-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.apna-ai-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fafaf8;
+}
+
+.apna-ai-msg {
+  max-width: 82%;
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  animation: apna-ai-msg-in 0.2s ease;
+}
+
+@keyframes apna-ai-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.apna-ai-msg.bot {
+  align-self: flex-start;
+  background: #f4f3f0;
+  color: #252525;
+  border-bottom-left-radius: 4px;
+}
+
+.apna-ai-msg.user {
+  align-self: flex-end;
+  background: #252525;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.apna-ai-msg.error {
+  align-self: flex-start;
+  background: #fee2e2;
+  color: #991b1b;
+  border-bottom-left-radius: 4px;
+}
+
+.apna-ai-typing {
+  align-self: flex-start;
+  background: #f4f3f0;
+  padding: 11px 15px;
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+  display: flex;
+  gap: 4px;
+}
+.apna-ai-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b7791f;
+  animation: apna-ai-typing-bounce 1.2s infinite ease-in-out;
+}
+.apna-ai-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.apna-ai-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes apna-ai-typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.apna-ai-inputbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid #e8e5df;
+  background: #fff;
+}
+
+.apna-ai-inputbar input {
+  flex: 1;
+  border: 1px solid #e8e5df;
+  border-radius: 24px;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  outline: none;
+  font-family: inherit;
+}
+.apna-ai-inputbar input:focus {
+  border-color: #b7791f;
+}
+
+.apna-ai-send {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #b7791f;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.2s,
+    transform 0.1s;
+}
+.apna-ai-send:hover {
+  background: #8f5f18;
+}
+.apna-ai-send:active {
+  transform: scale(0.92);
+}
+.apna-ai-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  #apna-ai-root {
+    right: 14px;
+    bottom: 14px;
+  }
+  .apna-ai-window {
+    width: calc(100vw - 24px);
+    height: calc(100vh - 120px);
+    bottom: 88px;
+    right: -8px;
+  }
+  .apna-ai-launcher {
+    width: 66px;
+    height: 66px;
+  }
+}
+
+@media (max-width: 767px) {
+  #apna-ai-root {
+    right: 14px;
+    bottom: 14px;
+  }
+  .apna-ai-launcher {
+    width: 58px;
+    height: 58px;
+  }
+  .apna-ai-bubble-hint {
+    display: none;
+  }
+  .apna-ai-window {
+    width: calc(100vw - 20px);
+    height: calc(100vh - 160px);
+    bottom: 70px;
+    right: -4px;
+    border-radius: 16px;
+  }
+  .apna-ai-inputbar input {
+    font-size: 16px;
+  }
+}
+
+.apna-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 12px;
+  background: #fafaf8;
+}
+.apna-ai-chip {
+  border: 1px solid #e8e5df;
+  background: #fff;
+  color: #4a5568;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.apna-ai-chip:hover {
+  border-color: #b7791f;
+  color: #b7791f;
+}
+
+.apna-ai-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 2px 0 6px;
+  align-self: stretch;
+}
+.apna-ai-card {
+  display: flex;
+  gap: 10px;
+  text-decoration: none;
+  color: #1a1a1a;
+  background: #fff;
+  border: 1px solid #e8e5df;
+  border-radius: 10px;
+  overflow: hidden;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+.apna-ai-card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+.apna-ai-card img {
+  width: 96px;
+  min-height: 92px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #eee;
+}
+.apna-ai-card-body {
+  padding: 8px 10px 8px 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.apna-ai-card-price {
+  font-weight: 800;
+  font-size: 14px;
+  color: #b7791f;
+}
+.apna-ai-card-title {
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.apna-ai-card-meta {
+  font-size: 11.5px;
+  color: #6b7280;
+  text-transform: capitalize;
+}
+.apna-ai-card-link {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #252525;
+  margin-top: auto;
+}
+
+.apna-ai-card-thumbs {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.apna-ai-card-thumbs img {
+  min-height: 0;
+  width: 38px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ---------------------------------------------------------------------------
+   Saved chats: header buttons, guest note and history panel.
+   --------------------------------------------------------------------------- */
+.apna-ai-hbtn {
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+}
+.apna-ai-hbtn:hover,
+.apna-ai-hbtn.is-active {
+  background: #b7791f;
+  color: #fff;
+}
+.apna-ai-guest-note {
+  background: #fdf6ea;
+  color: #6b5a3c;
+  font-size: 12px;
+  padding: 7px 14px;
+  border-bottom: 1px solid #f1e2c6;
+}
+.apna-ai-guest-note a {
+  color: #b7791f;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.apna-ai-history {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fafaf8;
+}
+.apna-ai-history[hidden],
+.apna-ai-messages[hidden],
+.apna-ai-chips[hidden] {
+  display: none !important;
+}
+.apna-ai-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #252525;
+}
+.apna-ai-history-clear {
+  background: none;
+  border: none;
+  color: #c0392b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.apna-ai-history-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.apna-ai-history-item {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border: 1px solid #e8e5df;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.apna-ai-history-item:hover {
+  border-color: #b7791f;
+  box-shadow: 0 4px 14px rgba(26, 26, 26, 0.06);
+}
+.apna-ai-history-item.is-current {
+  border-color: #b7791f;
+  background: #fffaf2;
+}
+.apna-ai-history-open {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.apna-ai-history-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.apna-ai-history-meta {
+  font-size: 11.5px;
+  color: #6b7280;
+}
+.apna-ai-history-del {
+  background: none;
+  border: none;
+  border-left: 1px solid #f0ede8;
+  color: #9ca3af;
+  width: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.apna-ai-history-del:hover {
+  color: #c0392b;
+  background: #fdf2f2;
+}
+.apna-ai-history-empty {
+  text-align: center;
+  color: #6b7280;
+  font-size: 13px;
+  padding: 28px 12px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------------------
+   Voice assistant: language bar, mic, listening panel, speaker buttons,
+   audio player. Urdu / Sindhi text uses Noto Naskh Arabic (free Google Font).
+   --------------------------------------------------------------------------- */
+
+#apna-ai-root [dir='auto'],
+#apna-ai-root .apna-ai-msg-text {
+  unicode-bidi: plaintext;
+}
+#apna-ai-root .apna-ai-msg-text:lang(ur),
+#apna-ai-root [data-lang='ur'] .apna-ai-msg-text,
+#apna-ai-root [data-lang='sd'] .apna-ai-msg-text,
+#apna-ai-root [data-lang='ur'] .apna-ai-inputbar input,
+#apna-ai-root [data-lang='sd'] .apna-ai-inputbar input,
+#apna-ai-root [data-lang='ur'] .apna-ai-chip,
+#apna-ai-root [data-lang='sd'] .apna-ai-chip {
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+#apna-ai-root .apna-ai-msg-text {
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+
+.apna-ai-voicebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  background: #fff;
+  border-bottom: 1px solid #ece9e3;
+  font-size: 12px;
+  color: #4a5568;
+}
+.apna-ai-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.apna-ai-lang select {
+  border: 1px solid #e8e5df;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12.5px;
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+  background: #fafaf8;
+  color: #252525;
+  cursor: pointer;
+}
+.apna-ai-lang select:focus {
+  outline: 2px solid #b7791f;
+  outline-offset: 1px;
+}
+.apna-ai-autoread {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.apna-ai-autoread input {
+  accent-color: #b7791f;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+.apna-ai-autoread[hidden] {
+  display: none;
+}
+
+/* Mic button in the input bar */
+.apna-ai-mic {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border: 1px solid #e8e5df;
+  border-radius: 50%;
+  background: #fff;
+  color: #252525;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.apna-ai-mic:hover {
+  border-color: #b7791f;
+  color: #b7791f;
+}
+.apna-ai-mic.is-listening {
+  background: #b7791f;
+  border-color: #b7791f;
+  color: #fff;
+}
+.apna-ai-mic:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.apna-ai-mic.is-unsupported {
+  opacity: 0.45;
+}
+
+/* Listening panel */
+.apna-ai-listening {
+  padding: 10px 12px;
+  background: #fffaf2;
+  border-top: 1px solid #f1e2c6;
+}
+.apna-ai-listening[hidden],
+.apna-ai-player[hidden] {
+  display: none !important;
+}
+.apna-ai-listening-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.apna-ai-mic-pulse {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #b7791f;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.apna-ai-mic-pulse::before,
+.apna-ai-mic-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(183, 121, 31, 0.55);
+  animation: apna-ai-pulse 1.4s ease-out infinite;
+}
+.apna-ai-mic-pulse::after {
+  animation-delay: 0.7s;
+}
+@keyframes apna-ai-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.apna-ai-listening-text {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b4a12;
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+.apna-ai-listening-stop,
+.apna-ai-player button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 16px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+.apna-ai-listening-stop {
+  background: #252525;
+  color: #fff;
+}
+.apna-ai-listening-transcript {
+  margin-top: 8px;
+  min-height: 18px;
+  font-size: 13.5px;
+  color: #252525;
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+.apna-ai-listening-transcript:empty::before {
+  content: '…';
+  color: #b7b2a8;
+}
+
+/* Speaker button under each AI reply */
+.apna-ai-speak-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  border: 1px solid #e3ddd2;
+  background: #fff;
+  color: #6b4a12;
+  border-radius: 14px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+  white-space: nowrap;
+}
+.apna-ai-speak-btn:hover {
+  border-color: #b7791f;
+  color: #b7791f;
+}
+.apna-ai-speak-btn.is-speaking {
+  background: #b7791f;
+  border-color: #b7791f;
+  color: #fff;
+}
+.apna-ai-msg-text {
+  white-space: pre-wrap;
+}
+
+/* Notices (voice limitations, permissions) */
+.apna-ai-msg.notice {
+  align-self: center;
+  max-width: 92%;
+  background: #fdf6ea;
+  color: #6b5a3c;
+  border: 1px dashed #e7cf9f;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+/* Audio player */
+.apna-ai-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: #252525;
+  color: #fff;
+}
+.apna-ai-player-text {
+  flex: 1;
+  font-size: 12.5px;
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+.apna-ai-player-toggle {
+  background: #b7791f;
+  color: #fff;
+}
+.apna-ai-player-stop {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.apna-ai-player-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.apna-ai-player-wave i {
+  width: 3px;
+  background: #d69a3f;
+  border-radius: 2px;
+  animation: apna-ai-eq 0.9s ease-in-out infinite;
+}
+.apna-ai-player-wave i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.apna-ai-player-wave i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.apna-ai-player-wave i:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.apna-ai-player.is-paused .apna-ai-player-wave i {
+  animation-play-state: paused;
+}
+@keyframes apna-ai-eq {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .apna-ai-voicebar {
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
+  .apna-ai-autoread-label {
+    max-width: 110px;
+    line-height: 1.2;
+  }
+  .apna-ai-speak-btn span,
+  .apna-ai-player button span {
+    display: none;
+  }
+  .apna-ai-player button {
+    padding: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apna-ai-mic-pulse::before,
+  .apna-ai-mic-pulse::after,
+  .apna-ai-player-wave i {
+    animation: none;
+  }
+}
+
+/* Which language the mic listens in (badge) and quick switch while listening */
+.apna-ai-mic {
+  position: relative;
+}
+.apna-ai-mic-badge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  min-width: 18px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: #252525;
+  color: #fff;
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 15px;
+  letter-spacing: 0.3px;
+  text-align: center;
+  border: 1.5px solid #fff;
+}
+.apna-ai-mic.is-listening .apna-ai-mic-badge {
+  background: #fff;
+  color: #b7791f;
+  border-color: #b7791f;
+}
+.apna-ai-mic-langs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.apna-ai-mic-langs-hint {
+  font-size: 11.5px;
+  color: #6b5a3c;
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+.apna-ai-mic-langs button {
+  border: 1px solid #e3ddd2;
+  background: #fff;
+  color: #252525;
+  border-radius: 14px;
+  padding: 3px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+.apna-ai-mic-langs button:hover {
+  border-color: #b7791f;
+}
+.apna-ai-mic-langs button.is-active {
+  background: #252525;
+  border-color: #252525;
+  color: #fff;
+}
+
+/* Button inside a notice ("Listen with Urdu voice") */
+.apna-ai-notice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 16px;
+  padding: 6px 14px;
+  background: #b7791f;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Manrope', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+.apna-ai-notice-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
