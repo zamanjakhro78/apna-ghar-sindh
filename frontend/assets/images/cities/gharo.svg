@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <!-- Gharo: coastal creek with mangroves, fishing boats and farmhouses on the shore -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f3b5c"/>
+      <stop offset=".5" stop-color="#e07a52"/>
+      <stop offset=".8" stop-color="#f7b46a"/>
+      <stop offset="1" stop-color="#fbd79a"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e79a6a"/>
+      <stop offset=".35" stop-color="#5e7f97"/>
+      <stop offset="1" stop-color="#1d3a52"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff3cc"/>
+      <stop offset=".4" stop-color="#ffc37a" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffa05c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e6d2"/>
+      <stop offset="1" stop-color="#cdb795"/>
+    </linearGradient>
+    <linearGradient id="shore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9a46f"/>
+      <stop offset="1" stop-color="#8f6c43"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="230" cy="330" r="170" fill="url(#sun)"/>
+  <circle cx="230" cy="330" r="40" fill="#fff0c2"/>
+
+  <!-- birds -->
+  <g fill="none" stroke="#2a2a3a" stroke-width="2" stroke-linecap="round">
+    <path d="M110 150q8-8 16 0q8-8 16 0"/>
+    <path d="M160 120q6-6 12 0q6-6 12 0"/>
+    <path d="M330 170q7-7 14 0q7-7 14 0"/>
+  </g>
+
+  <!-- far shoreline -->
+  <path d="M0 345q120-18 260-6t280-8 260 4v40H0z" fill="#6b5a52" opacity=".55"/>
+
+  <!-- water -->
+  <rect x="0" y="360" width="800" height="240" fill="url(#water)"/>
+  <g stroke="#ffd9a8" stroke-width="3" stroke-linecap="round" opacity=".7">
+    <path d="M190 380h80M175 400h110M200 420h60M215 440h30"/>
+  </g>
+  <g stroke="#9fc0d6" stroke-width="2" stroke-linecap="round" opacity=".35">
+    <path d="M40 470h70M360 455h90M560 500h80M90 540h100M420 560h120"/>
+  </g>
+
+  <!-- mangroves on the left -->
+  <g fill="#2f4a2c">
+    <ellipse cx="40" cy="352" rx="60" ry="26"/>
+    <ellipse cx="100" cy="346" rx="48" ry="22"/>
+    <ellipse cx="20" cy="336" rx="34" ry="18"/>
+  </g>
+  <g stroke="#2f3a25" stroke-width="2.5">
+    <path d="M20 372l-8 16M40 374l2 18M64 372l10 16M96 366l-6 16M120 364l8 14"/>
+  </g>
+
+  <!-- fishing boats -->
+  <g>
+    <path d="M300 470h120l-20 24h-84z" fill="#2f6aa0"/>
+    <path d="M300 470h120" stroke="#f2c14e" stroke-width="4"/>
+    <path d="M352 470v-74" stroke="#3a2a1e" stroke-width="3"/>
+    <path d="M355 400l40 54h-40z" fill="#f4ede0"/>
+    <path d="M150 515h86l-14 18h-60z" fill="#b8402e"/>
+    <path d="M150 515h86" stroke="#f4ede0" stroke-width="3"/>
+    <path d="M190 515v-44" stroke="#3a2a1e" stroke-width="2.5"/>
+  </g>
+
+  <!-- shore on the right with houses -->
+  <path d="M470 600V400q80-28 170-30t160 6v224z" fill="url(#shore)"/>
+  <path d="M470 400q80-28 170-30t160 6" fill="none" stroke="#e7cf9e" stroke-width="3"/>
+
+  <!-- palm trees -->
+  <g>
+    <path d="M500 400q-6-60 6-110" stroke="#5a3f28" stroke-width="7" fill="none"/>
+    <g fill="#2f5a2a">
+      <path d="M506 290q-40-4-58 18q30-8 58-12z"/>
+      <path d="M506 290q36-14 60 4q-30-2-60 0z"/>
+      <path d="M506 290q-14-34 4-52q4 28-4 52z"/>
+      <path d="M506 290q20-30 50-30q-24 14-50 30z"/>
+      <path d="M506 290q-34-24-56-18q30 4 56 18z"/>
+    </g>
+  </g>
+
+  <!-- farmhouse 1 -->
+  <g>
+    <rect x="540" y="320" width="120" height="70" fill="url(#wall)"/>
+    <path d="M530 322l70-40 70 40z" fill="#9a4a2c"/>
+    <rect x="556" y="340" width="24" height="22" fill="#5b7f9a"/>
+    <rect x="620" y="340" width="24" height="22" fill="#5b7f9a"/>
+    <rect x="589" y="348" width="22" height="42" fill="#6e4a2f"/>
+    <path d="M556 351h24M568 340v22M620 351h24M632 340v22" stroke="#e6dccb" stroke-width="2"/>
+  </g>
+
+  <!-- farmhouse 2 (flat-roof modern) -->
+  <g>
+    <rect x="680" y="330" width="110" height="62" fill="#ece2cf"/>
+    <rect x="672" y="322" width="126" height="10" fill="#7d6a55"/>
+    <rect x="690" y="344" width="40" height="22" fill="#5b7f9a"/>
+    <rect x="744" y="344" width="34" height="48" fill="#6e4a2f"/>
+    <rect x="700" y="310" width="50" height="14" fill="#d9cdb6"/>
+  </g>
+
+  <!-- boundary wall + gate -->
+  <path d="M520 392h280" stroke="#e5d6bb" stroke-width="10"/>
+  <path d="M520 392h280" stroke="#b79d77" stroke-width="2" transform="translate(0 5)"/>
+</svg>

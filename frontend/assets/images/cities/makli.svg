@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <!-- Makli Necropolis: carved sandstone tombs and domed pavilions at golden hour -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2f4a"/>
+      <stop offset=".45" stop-color="#b8624a"/>
+      <stop offset=".75" stop-color="#f0a45c"/>
+      <stop offset="1" stop-color="#f6d08a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff4cf"/>
+      <stop offset=".35" stop-color="#ffd27a" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffb35c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9a66a"/>
+      <stop offset="1" stop-color="#9c6a3c"/>
+    </linearGradient>
+    <linearGradient id="stoneDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8733f"/>
+      <stop offset="1" stop-color="#6e4627"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9834c"/>
+      <stop offset="1" stop-color="#5a3a22"/>
+    </linearGradient>
+    <pattern id="carve" width="16" height="12" patternUnits="userSpaceOnUse">
+      <rect width="16" height="12" fill="none"/>
+      <path d="M0 6h16M8 0v12" stroke="#7c5230" stroke-width="1" opacity=".55"/>
+      <circle cx="8" cy="6" r="2.2" fill="none" stroke="#7c5230" stroke-width="1" opacity=".6"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="560" cy="300" r="190" fill="url(#sun)"/>
+  <circle cx="560" cy="300" r="46" fill="#fff1c4" opacity=".95"/>
+
+  <!-- distant tomb silhouettes -->
+  <g fill="#8c5536" opacity=".55">
+    <path d="M0 380h800v40H0z"/>
+    <path d="M30 380v-30h40v30zM40 350q10-22 20 0z"/>
+    <path d="M150 380v-42h54v42zM160 338q17-30 34 0z"/>
+    <path d="M690 380v-36h46v36zM698 344q15-26 30 0z"/>
+    <path d="M760 380v-24h30v24z"/>
+  </g>
+
+  <!-- large carved tomb (Jam Nizamuddin style) -->
+  <g>
+    <rect x="70" y="250" width="230" height="200" fill="url(#stone)"/>
+    <rect x="70" y="250" width="230" height="200" fill="url(#carve)"/>
+    <rect x="70" y="250" width="230" height="16" fill="#e7bb80"/>
+    <rect x="70" y="300" width="230" height="10" fill="#b98147"/>
+    <rect x="70" y="345" width="230" height="10" fill="#b98147"/>
+    <rect x="62" y="240" width="246" height="12" fill="#c99358"/>
+    <!-- central arched niche -->
+    <path d="M155 450v-90q30-48 60 0v90z" fill="#5b3a21"/>
+    <path d="M165 450v-82q20-34 40 0v82z" fill="#3e2716"/>
+    <path d="M150 362q35-60 70 0" fill="none" stroke="#e6b77a" stroke-width="3"/>
+    <!-- balcony window -->
+    <rect x="95" y="275" width="36" height="22" fill="#6e4627"/>
+    <rect x="240" y="275" width="36" height="22" fill="#6e4627"/>
+  </g>
+
+  <!-- domed tomb with chhatris (Isa Khan style) -->
+  <g>
+    <rect x="360" y="300" width="210" height="150" fill="url(#stoneDark)"/>
+    <rect x="360" y="300" width="210" height="150" fill="url(#carve)" opacity=".7"/>
+    <rect x="350" y="290" width="230" height="14" fill="#c08a4f"/>
+    <path d="M405 290q60-120 120 0z" fill="url(#stone)"/>
+    <path d="M465 172v-14" stroke="#7c5230" stroke-width="4"/>
+    <circle cx="465" cy="154" r="5" fill="#7c5230"/>
+    <path d="M405 290q60-120 120 0" fill="none" stroke="#7c5230" stroke-width="2" opacity=".6"/>
+    <!-- side chhatris -->
+    <g fill="url(#stone)">
+      <rect x="356" y="262" width="34" height="28"/>
+      <path d="M352 262q21-34 42 0z"/>
+      <rect x="540" y="262" width="34" height="28"/>
+      <path d="M536 262q21-34 42 0z"/>
+    </g>
+    <path d="M362 290v-22M384 290v-22M546 290v-22M568 290v-22" stroke="#6e4627" stroke-width="3"/>
+    <!-- arcade -->
+    <g fill="#3e2716">
+      <path d="M378 450v-70q16-26 32 0v70z"/>
+      <path d="M430 450v-84q35-44 70 0v84z"/>
+      <path d="M520 450v-70q16-26 32 0v70z"/>
+    </g>
+  </g>
+
+  <!-- small pavilion right -->
+  <g>
+    <rect x="620" y="360" width="120" height="90" fill="url(#stone)"/>
+    <rect x="612" y="350" width="136" height="12" fill="#c99358"/>
+    <path d="M640 350q40-70 80 0z" fill="url(#stoneDark)"/>
+    <path d="M680 290v-10" stroke="#6e4627" stroke-width="3"/>
+    <g fill="#4a2f1b">
+      <path d="M632 450v-56q12-20 24 0v56z"/>
+      <path d="M668 450v-56q12-20 24 0v56z"/>
+      <path d="M704 450v-56q12-20 24 0v56z"/>
+    </g>
+  </g>
+
+  <!-- ground and graves -->
+  <path d="M0 440h800v160H0z" fill="url(#ground)"/>
+  <g fill="#c9945a">
+    <rect x="40" y="470" width="70" height="16" rx="2"/>
+    <rect x="48" y="458" width="54" height="14" rx="2"/>
+    <rect x="160" y="490" width="80" height="18" rx="2"/>
+    <rect x="170" y="476" width="60" height="16" rx="2"/>
+    <rect x="330" y="478" width="66" height="15" rx="2"/>
+    <rect x="337" y="466" width="52" height="13" rx="2"/>
+    <rect x="470" y="500" width="84" height="18" rx="2"/>
+    <rect x="480" y="486" width="64" height="16" rx="2"/>
+    <rect x="640" y="474" width="72" height="16" rx="2"/>
+    <rect x="648" y="462" width="56" height="14" rx="2"/>
+  </g>
+  <g fill="#8a5a33" opacity=".7">
+    <rect x="40" y="484" width="70" height="4"/>
+    <rect x="160" y="506" width="80" height="4"/>
+    <rect x="330" y="491" width="66" height="4"/>
+    <rect x="470" y="516" width="84" height="4"/>
+    <rect x="640" y="488" width="72" height="4"/>
+  </g>
+</svg>

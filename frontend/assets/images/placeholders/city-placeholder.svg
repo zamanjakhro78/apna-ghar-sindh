@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#252525"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#B7791F" stop-opacity=".55"/><stop offset="1" stop-color="#B7791F" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <rect y="330" width="800" height="270" fill="url(#glow)"/>
+  <circle cx="610" cy="190" r="54" fill="#B7791F" opacity=".35"/>
+  <g fill="#1a1a1a" opacity=".92">
+    <path d="M0 470h800v130H0z"/>
+    <path d="M60 470v-95l40-30 40 30v95zM170 470v-140h60v140zM260 470v-70l35-25 35 25v70zM360 470v-170l50-40 50 40v170zM490 470v-110h70v110zM590 470v-80l40-30 40 30v80zM700 470v-125h55v125z"/>
+  </g>
+  <g fill="#B7791F" opacity=".55"><rect x="185" y="355" width="10" height="14"/><rect x="205" y="355" width="10" height="14"/><rect x="380" y="330" width="10" height="14"/><rect x="415" y="330" width="10" height="14"/><rect x="510" y="385" width="10" height="14"/><rect x="530" y="385" width="10" height="14"/></g>
+</svg>
