@@ -75,6 +75,42 @@ async function ensureSchema() {
     );
   }
 
+  // Older databases only allowed the inquiry stages new/contacted/closed, so saving the
+  // pipeline stages used by the dashboards failed. Keep this list in step with
+  // INQUIRY_STATUSES in controllers/inquiryController.js.
+  const INQUIRY_STAGES = [
+    'new',
+    'contacted',
+    'visit_scheduled',
+    'negotiation',
+    'deal_closed',
+    'cancelled',
+    'closed',
+  ];
+  const inquiryChecks = await db.query(
+    `SELECT cc.CONSTRAINT_NAME AS name, cc.CHECK_CLAUSE AS clause
+       FROM information_schema.CHECK_CONSTRAINTS cc
+       JOIN information_schema.TABLE_CONSTRAINTS tc
+         ON tc.CONSTRAINT_NAME = cc.CONSTRAINT_NAME AND tc.CONSTRAINT_SCHEMA = cc.CONSTRAINT_SCHEMA
+      WHERE tc.TABLE_SCHEMA = DATABASE() AND tc.TABLE_NAME = 'inquiries' AND tc.CONSTRAINT_TYPE = 'CHECK'
+        AND cc.CHECK_CLAUSE LIKE '%status%'`
+  );
+  let stagesOk = false;
+  for (const r of inquiryChecks.rows) {
+    const name = r.name || r.NAME || r.CONSTRAINT_NAME;
+    // MySQL reports the clause with escaped quotes (_utf8mb4\'new\'), so drop the backslashes.
+    const clause = String(r.clause || r.CLAUSE || r.CHECK_CLAUSE || '').replace(/\\/g, '');
+    if (INQUIRY_STAGES.every((s) => clause.includes(`'${s}'`))) stagesOk = true;
+    else await db.query(`ALTER TABLE inquiries DROP CHECK \`${name}\``);
+  }
+  if (!stagesOk) {
+    await db.query(
+      `ALTER TABLE inquiries ADD CONSTRAINT chk_inquiries_status CHECK (status IN (${INQUIRY_STAGES.map(
+        (s) => `'${s}'`
+      ).join(',')}))`
+    );
+  }
+
   await addColumnIfMissing('transactions', 'receipt_url', 'VARCHAR(255) NULL');
 
   for (const sql of APP_TABLES) {

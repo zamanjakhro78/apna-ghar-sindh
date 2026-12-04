@@ -182,7 +182,7 @@ CREATE TABLE `inquiries` (
   KEY `idx_inquiries_user` (`user_id`),
   CONSTRAINT `fk_inquiries_property` FOREIGN KEY (`property_id`) REFERENCES `properties` (`id`) ON DELETE CASCADE,
   CONSTRAINT `fk_inquiries_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
-  CONSTRAINT `inquiries_chk_1` CHECK ((`status` in (_utf8mb4'new',_utf8mb4'contacted',_utf8mb4'closed')))
+  CONSTRAINT `chk_inquiries_status` CHECK ((`status` in (_utf8mb4'new',_utf8mb4'contacted',_utf8mb4'visit_scheduled',_utf8mb4'negotiation',_utf8mb4'deal_closed',_utf8mb4'cancelled',_utf8mb4'closed')))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `notifications` (
