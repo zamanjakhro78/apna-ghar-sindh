@@ -1,8 +1,8 @@
 {
-  "name": "apna-ghar-sindh",
+  "name": "apna-ghar",
   "version": "1.0.0",
   "private": true,
-  "description": "Apna Ghar Sindh real estate website (Express API + static frontend). Root file for one-click hosting: installs and starts the backend, which also serves the frontend.",
+  "description": "Apna Ghar real estate website",
   "scripts": {
     "postinstall": "npm ci --prefix backend",
     "start": "npm --prefix backend start",

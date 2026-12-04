@@ -96,7 +96,7 @@ app.get('/api/health', async (req, res) => {
   }
   res.status(database === 'ok' ? 200 : 503).json({
     success: database === 'ok',
-    message: 'Apna Ghar Sindh API is running',
+    message: 'Apna Ghar API is running',
     database,
     time: new Date().toISOString(),
   });
@@ -167,7 +167,7 @@ async function runHourlyJobs() {
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(
-    `Apna Ghar Sindh API running on ${process.env.APP_URL || `http://localhost:${PORT}`} (port ${PORT}, ${process.env.NODE_ENV || 'development'})`
+    `Apna Ghar API running on ${process.env.APP_URL || `http://localhost:${PORT}`} (port ${PORT}, ${process.env.NODE_ENV || 'development'})`
   );
   if (upload.STORAGE_DIR) console.log(`Uploads stored in ${upload.STORAGE_DIR}`);
 });

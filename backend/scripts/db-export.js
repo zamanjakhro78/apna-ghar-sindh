@@ -20,7 +20,7 @@ async function main() {
 
   const out = fs.createWriteStream(file, { encoding: 'utf8' });
   const write = (s) => out.write(s + '\n');
-  write('-- Apna Ghar Sindh database export');
+  write('-- Apna Ghar database export');
   write(`-- Created ${new Date().toISOString()}, ${tables.length} tables`);
   write('SET NAMES utf8mb4;');
   write('SET FOREIGN_KEY_CHECKS = 0;');

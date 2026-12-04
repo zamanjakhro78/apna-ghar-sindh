@@ -122,7 +122,7 @@ async function sendExpiryReminders() {
 function paymentAccounts() {
   const raw =
     process.env.PAYMENT_ACCOUNTS ||
-    'EasyPaisa|03213064640|Apna Ghar Sindh;JazzCash|03213064640|Apna Ghar Sindh';
+    'EasyPaisa|03213064640|Apna Ghar;JazzCash|03213064640|Apna Ghar';
   return raw
     .split(';')
     .map((s) => s.split('|').map((x) => x.trim()))

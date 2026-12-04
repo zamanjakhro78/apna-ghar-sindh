@@ -1,4 +1,4 @@
-# Apna Ghar Sindh
+# Apna Ghar
 
 A real estate website for District Thatta, Sindh (Thatta, Makli and Gharo). Buyers search and save
 listings, owners and agents publish them, and an admin approves and manages everything. The site also
@@ -16,7 +16,7 @@ includes Apna AI, a property assistant that answers from the live listings.
 ## Project structure
 
 ```
-apna-ghar-sindh/
+apna-ghar/
 ├── backend/
 │   ├── config/          Database connection
 │   ├── controllers/     Request handlers
@@ -43,8 +43,8 @@ apna-ghar-sindh/
 1. Create the database and load the schema:
 
    ```bash
-   mysql -u root -p -e "CREATE DATABASE apna_ghar_sindh CHARACTER SET utf8mb4;"
-   mysql -u root -p apna_ghar_sindh < backend/database/schema.sql
+   mysql -u root -p -e "CREATE DATABASE apna_ghar CHARACTER SET utf8mb4;"
+   mysql -u root -p apna_ghar < backend/database/schema.sql
    ```
 
 2. Copy `backend/.env.example` to `backend/.env` and fill in the values.

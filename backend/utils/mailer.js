@@ -116,7 +116,7 @@ function otpHtml(name, otp, minutes, purpose) {
           <p style="margin:0 0 6px;">This code expires in ${minutes} minutes. Never share it with anyone.</p>
           <p style="margin:0;">If you didn't request this, you can safely ignore this email.</p>
         </td></tr>
-        <tr><td align="center" style="background:#252525;color:#9A9690;font-size:12px;padding:14px;">Apna Ghar Sindh &middot; Real Estate in Thatta, Makli &amp; Gharo</td></tr>
+        <tr><td align="center" style="background:#252525;color:#9A9690;font-size:12px;padding:14px;">Apna Ghar &middot; Real Estate in Thatta, Makli &amp; Gharo</td></tr>
       </table>
     </td></tr>
   </table>
@@ -165,7 +165,7 @@ async function sendNoticeEmail(to, name, subject, lines) {
       <tr><td align="center" style="padding:6px 32px 26px;">
         <a href="${esc(appUrl)}/agent-panel.html#subscription" style="display:inline-block;background:#B7791F;color:#fff;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:6px;font-size:14px;">Open My Plan</a>
       </td></tr>
-      <tr><td align="center" style="background:#252525;color:#9A9690;font-size:12px;padding:14px;">Apna Ghar Sindh &middot; Real Estate in Thatta, Makli &amp; Gharo</td></tr>
+      <tr><td align="center" style="background:#252525;color:#9A9690;font-size:12px;padding:14px;">Apna Ghar &middot; Real Estate in Thatta, Makli &amp; Gharo</td></tr>
     </table></td></tr></table></body></html>`;
   await deliver({
     to,

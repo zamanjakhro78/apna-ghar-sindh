@@ -1,7 +1,7 @@
 {
   "name": "apna-ghar-backend",
   "version": "1.0.0",
-  "description": "REST API for the Apna Ghar Sindh real estate platform",
+  "description": "REST API for the Apna Ghar real estate platform",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

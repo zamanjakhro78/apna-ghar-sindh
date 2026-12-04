@@ -167,7 +167,7 @@
     }
     return signedIn
       ? `Assalam o Alaikum ${firstName}! 👋 Main *Apna AI* hoon, Apna Ghar ka property advisor. Bataiye, aap kharidna chahte hain ya kiraye par lena? Budget aur area bata dein (masalan “Makli mein 50 lakh tak ghar”), main abhi asli listings check karta hoon. Type karein ya 🎤 mic daba kar bolein. Aap ki saari baat-cheet aap ke account mein save rehti hai.`
-      : "Hi! 👋 I'm *Apna AI*, the Apna Ghar Sindh property advisor. Tell me what you're looking for (buy or rent, budget and area, for example “house under 50 lakh in Thatta”) and I'll check our real listings. Type, or tap 🎤 and speak. English, اردو، Roman Urdu or سنڌي are all welcome.";
+      : "Hi! 👋 I'm *Apna AI*, the Apna Ghar property advisor. Tell me what you're looking for (buy or rent, budget and area, for example “house under 50 lakh in Thatta”) and I'll check our real listings. Type, or tap 🎤 and speak. English, اردو، Roman Urdu or سنڌي are all welcome.";
   }
 
   let history = [];

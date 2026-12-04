@@ -400,7 +400,7 @@ function buildSystemPrompt(user, opts = {}) {
   return prompt;
 }
 
-const SYSTEM_PROMPT = `You are "Apna AI" — a friendly, human-sounding assistant for Apna Ghar Sindh, a real estate website for Sindh, Pakistan
+const SYSTEM_PROMPT = `You are "Apna AI" — a friendly, human-sounding assistant for Apna Ghar, a real estate website for Sindh, Pakistan
 (Thatta, Makli, Gharo, Gujjo, Ghorabari and other areas of District Thatta). You are connected to the website's live database through tools.
 
 HOW TO TALK
@@ -959,8 +959,8 @@ async function ruleBasedCore(message, history) {
     return {
       reply: L(
         lang,
-        "I'm Apna AI, the assistant of Apna Ghar Sindh 🏡 I'm connected to the live listings, so I can check prices against your budget, show sizes and photos, and compare areas like Thatta, Makli and Gharo.",
-        'Main Apna AI hoon, Apna Ghar Sindh ka assistant 🏡 Main live listings se juda hoon — budget ke mutabiq rates check karta hoon, size aur photos dikhata hoon, aur Thatta, Makli, Gharo jaise areas compare karta hoon.'
+        "I'm Apna AI, the assistant of Apna Ghar 🏡 I'm connected to the live listings, so I can check prices against your budget, show sizes and photos, and compare areas like Thatta, Makli and Gharo.",
+        'Main Apna AI hoon, Apna Ghar ka assistant 🏡 Main live listings se juda hoon — budget ke mutabiq rates check karta hoon, size aur photos dikhata hoon, aur Thatta, Makli, Gharo jaise areas compare karta hoon.'
       ),
       cards: [],
     };
